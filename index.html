@@ -6,6 +6,8 @@
 <meta name="description" content="RADIO LA MIA STEREO ONLINE - En vivo desde Guayaquil, Ecuador. DJ Alfa.">
 <link rel="preconnect" href="https://stream.zeno.fm">
 <link rel="preconnect" href="https://api.zeno.fm">
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 :root{--c1:#00e5ff;--c2:#ff00aa}
@@ -119,7 +121,7 @@ footer{max-width:1200px;margin:0 auto;padding:20px;text-align:center;font-size:1
   <div class="grid-3"><div class="card-mini"><b>🎧 24/7</b><span>Música sin parar</span></div><div class="card-mini"><b>📻 Guayaquil • EC</b><span>Hecho en Ecuador</span></div><div class="card-mini"><b>💬 Chat en vivo</b><span>Pide tu canción</span></div></div>
 
   <section id="pedidos">
-    <h2>📩 Pedidos & Dedicatorias</h2>
+    <h2>📩 Pedidos & Dedicatorias - Para Todos</h2>
     <div class="dos-col">
       <div class="box form">
         <h3>✍️ DEJA TU PEDIDO</h3>
@@ -129,11 +131,11 @@ footer{max-width:1200px;margin:0 auto;padding:20px;text-align:center;font-size:1
         <input id="fCancion" type="text" placeholder="Ej: Karol G - Provenza" maxlength="60">
         <label>Para quién / Mensaje</label>
         <textarea id="fMensaje" placeholder="Ej: Para mi novia, te amo ❤️"></textarea>
-        <button class="btn-enviar" onclick="enviarPedido()">📩 PUBLICAR PEDIDO</button>
-        <p style="font-size:11px;color:#777;margin-top:10px">Tu pedido se publica abajo al instante. DJ Alfa lo ve en vivo. También puedes escribirlo en el chat.</p>
+        <button class="btn-enviar" onclick="enviarPedido()">📩 PUBLICAR PEDIDO PARA TODOS</button>
+        <p style="font-size:11px;color:#777;margin-top:10px">Tu pedido se publica para TODOS los que visitan la página al instante. DJ Alfa lo ve en vivo.</p>
       </div>
       <div>
-        <div class="box"><h3>💬 ÚLTIMOS PEDIDOS EN VIVO</h3><div id="listaPedidos"><p style="color:#888;font-size:13px">Aún no hay pedidos. ¡Sé el primero! 👇</p></div></div>
+        <div class="box"><h3>💬 ÚLTIMOS PEDIDOS EN VIVO - TODOS LO VEN</h3><div id="listaPedidos"><p style="color:#888;font-size:13px">Conectando con la radio...</p></div></div>
         <div class="box" style="margin-top:16px"><h3>🎵 ÚLTIMAS CANCIONES QUE SONARON</h3><div id="historial"><p style="color:#888;font-size:13px">Conectando con Zeno...</p></div></div>
       </div>
     </div>
@@ -191,21 +193,57 @@ let intentosZeno=0, zenoTimer=null;
 function conectarZeno(){ if(zenoTimer) clearTimeout(zenoTimer); let es=new EventSource('https://api.zeno.fm/mounts/metadata/subscribe/mys646fkd2zuv'); es.onmessage=(e)=>{ intentosZeno=0; try{ let data=JSON.parse(e.data); let titulo=data.streamTitle||data.title||data.song||data.now_playing||''; if(typeof titulo==='object') titulo=titulo.title||titulo.song||''; if(titulo) setSong(titulo); if(data.metadata&&data.metadata.streamTitle) setSong(data.metadata.streamTitle); }catch(err){ if(e.data&&e.data.length>2&&!e.data.includes('{')) setSong(e.data); } }; es.onerror=()=>{ es.close(); intentosZeno++; let espera=Math.min(5000*Math.pow(2,intentosZeno-1),30000); songEl.textContent='🎵 RADIO LA MIA STEREO ONLINE - EN VIVO 🎵'; zenoTimer=setTimeout(conectarZeno,espera); }; }
 conectarZeno();
 
-let pedidos = JSON.parse(localStorage.getItem('lamia_pedidos')||'[]');
-function renderPedidos(){ let box=document.getElementById('listaPedidos'); if(!pedidos.length){ box.innerHTML='<p style="color:#888;font-size:13px">Aún no hay pedidos. ¡Sé el primero! 👇</p>'; return; } box.innerHTML = pedidos.slice(0,10).map(p=>`<div class="dedica-item"><b>🎵 ${p.cancion}</b><small> • de ${p.nombre} • ${p.hora}</small><p>${p.mensaje||'Sin mensaje'}</p></div>`).join(''); }
-renderPedidos();
+// ===== TU FIREBASE REAL - PEDIDOS PARA TODOS =====
+const firebaseConfig = {
+  apiKey: "AIzaSyB_2P4_qUfv9QBYPo3BReHn4v6UG0A0nqc",
+  authDomain: "chatradiolamiabds.firebaseapp.com",
+  databaseURL: "https://chatradiolamiabds-default-rtdb.firebaseio.com",
+  projectId: "chatradiolamiabds",
+  storageBucket: "chatradiolamiabds.firebasestorage.app",
+  messagingSenderId: "749723654237",
+  appId: "1:749723654237:web:1d2fa43bd2177f294"
+};
+firebase.initializeApp(firebaseConfig);
+const db = firebase.database();
+const pedidosRef = db.ref('pedidos');
+
+function renderPedidos(lista){
+  let box = document.getElementById('listaPedidos');
+  if(!lista || !lista.length){
+    box.innerHTML = '<p style="color:#888;font-size:13px">Aún no hay pedidos. ¡Sé el primero! 👇</p>';
+    return;
+  }
+  box.innerHTML = lista.slice(0,15).map(p=>`
+    <div class="dedica-item">
+      <b>🎵 ${p.cancion}</b>
+      <small> • de ${p.nombre} • ${p.hora}</small>
+      <p>${p.mensaje || 'Sin mensaje'}</p>
+    </div>
+  `).join('');
+}
+
+pedidosRef.orderByChild('timestamp').limitToLast(20).on('value', (snap)=>{
+  let datos = snap.val();
+  if(!datos){ renderPedidos([]); return; }
+  let lista = Object.values(datos).sort((a,b)=> b.timestamp - a.timestamp);
+  renderPedidos(lista);
+});
+
 function enviarPedido(){
-  let nombre=document.getElementById('fNombre').value.trim()||'Anónimo';
-  let cancion=document.getElementById('fCancion').value.trim();
-  let mensaje=document.getElementById('fMensaje').value.trim();
+  let nombre = document.getElementById('fNombre').value.trim() || 'Anónimo';
+  let cancion = document.getElementById('fCancion').value.trim();
+  let mensaje = document.getElementById('fMensaje').value.trim();
   if(!cancion){ alert('Escribe qué canción quieres 🙏'); return; }
-  let nuevo={nombre, cancion, mensaje, hora: horaAhora()};
-  pedidos.unshift(nuevo);
-  pedidos=pedidos.slice(0,20);
-  localStorage.setItem('lamia_pedidos', JSON.stringify(pedidos));
-  renderPedidos();
-  document.getElementById('fCancion').value=''; document.getElementById('fMensaje').value='';
-  alert('¡Pedido publicado! DJ Alfa ya lo ve ✅');
+  pedidosRef.push({
+    nombre: nombre,
+    cancion: cancion,
+    mensaje: mensaje,
+    hora: horaAhora(),
+    timestamp: Date.now()
+  });
+  document.getElementById('fCancion').value = '';
+  document.getElementById('fMensaje').value = '';
+  alert('¡Pedido publicado para todos! DJ Alfa ya lo ve ✅');
   document.getElementById('pedidos').scrollIntoView({behavior:'smooth'});
 }
 </script>
