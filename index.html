@@ -132,10 +132,10 @@ footer{max-width:1200px;margin:0 auto;padding:20px;text-align:center;font-size:1
         <label>Para quién / Mensaje</label>
         <textarea id="fMensaje" placeholder="Ej: Para mi novia, te amo ❤️"></textarea>
         <button class="btn-enviar" onclick="enviarPedido()">📩 PUBLICAR PEDIDO PARA TODOS</button>
-        <p style="font-size:11px;color:#777;margin-top:10px">Tu pedido se publica para TODOS los que visitan la página al instante. DJ Alfa lo ve en vivo.</p>
+        <p style="font-size:11px;color:#777;margin-top:10px">Tu pedido se publica para TODOS los que visitan la página al instante.</p>
       </div>
       <div>
-        <div class="box"><h3>💬 ÚLTIMOS PEDIDOS EN VIVO - TODOS LO VEN</h3><div id="listaPedidos"><p style="color:#888;font-size:13px">Conectando con la radio...</p></div></div>
+        <div class="box"><h3>💬 ÚLTIMOS PEDIDOS EN VIVO - TODOS LO VEN</h3><div id="listaPedidos"><p style="color:#888;font-size:13px">Conectando con la radio...</p></div><div id="debugFirebase" style="font-size:11px;color:#888;margin-top:10px"></div></div>
         <div class="box" style="margin-top:16px"><h3>🎵 ÚLTIMAS CANCIONES QUE SONARON</h3><div id="historial"><p style="color:#888;font-size:13px">Conectando con Zeno...</p></div></div>
       </div>
     </div>
@@ -193,7 +193,7 @@ let intentosZeno=0, zenoTimer=null;
 function conectarZeno(){ if(zenoTimer) clearTimeout(zenoTimer); let es=new EventSource('https://api.zeno.fm/mounts/metadata/subscribe/mys646fkd2zuv'); es.onmessage=(e)=>{ intentosZeno=0; try{ let data=JSON.parse(e.data); let titulo=data.streamTitle||data.title||data.song||data.now_playing||''; if(typeof titulo==='object') titulo=titulo.title||titulo.song||''; if(titulo) setSong(titulo); if(data.metadata&&data.metadata.streamTitle) setSong(data.metadata.streamTitle); }catch(err){ if(e.data&&e.data.length>2&&!e.data.includes('{')) setSong(e.data); } }; es.onerror=()=>{ es.close(); intentosZeno++; let espera=Math.min(5000*Math.pow(2,intentosZeno-1),30000); songEl.textContent='🎵 RADIO LA MIA STEREO ONLINE - EN VIVO 🎵'; zenoTimer=setTimeout(conectarZeno,espera); }; }
 conectarZeno();
 
-// ===== TU FIREBASE REAL - PEDIDOS PARA TODOS =====
+// ===== TU FIREBASE CORREGIDA - APPID COMPLETO =====
 const firebaseConfig = {
   apiKey: "AIzaSyB_2P4_qUfv9QBYPo3BReHn4v6UG0A0nqc",
   authDomain: "chatradiolamiabds.firebaseapp.com",
@@ -201,9 +201,17 @@ const firebaseConfig = {
   projectId: "chatradiolamiabds",
   storageBucket: "chatradiolamiabds.firebasestorage.app",
   messagingSenderId: "749723654237",
-  appId: "1:749723654237:web:1d2fa43bd2177f294"
+  appId: "1:749723654237:web:1d2fa43bd2177f294795b4"
 };
-firebase.initializeApp(firebaseConfig);
+
+let debugEl = document.getElementById('debugFirebase');
+try {
+  firebase.initializeApp(firebaseConfig);
+  debugEl.textContent = 'Firebase iniciado... esperando conexión';
+} catch(e) {
+  debugEl.textContent = 'Error al iniciar Firebase: ' + e.message;
+  debugEl.style.color = '#ff5555';
+}
 const db = firebase.database();
 const pedidosRef = db.ref('pedidos');
 
@@ -222,11 +230,23 @@ function renderPedidos(lista){
   `).join('');
 }
 
+db.ref('.info/connected').on('value', (snap)=>{
+  if(snap.val() === true){
+    debugEl.textContent = '✅ Conectado a Firebase - Pedidos en vivo activos';
+    debugEl.style.color = '#00ff88';
+  } else {
+    debugEl.textContent = '⏳ Conectando a Firebase... Si se queda así, falta crear la Realtime Database en Firebase';
+    debugEl.style.color = '#ffaa00';
+  }
+});
+
 pedidosRef.orderByChild('timestamp').limitToLast(20).on('value', (snap)=>{
   let datos = snap.val();
   if(!datos){ renderPedidos([]); return; }
   let lista = Object.values(datos).sort((a,b)=> b.timestamp - a.timestamp);
   renderPedidos(lista);
+}, (error)=>{
+  document.getElementById('listaPedidos').innerHTML = '<p style="color:#ff5555;font-size:13px">Error Firebase: ' + error.message + '<br>1) ¿Creaste Realtime Database?<br>2) ¿Reglas en true? (.read true, .write true)<br>3) ¿Publicaste las reglas?</p>';
 });
 
 function enviarPedido(){
@@ -240,11 +260,13 @@ function enviarPedido(){
     mensaje: mensaje,
     hora: horaAhora(),
     timestamp: Date.now()
+  }).then(()=>{
+    document.getElementById('fCancion').value = '';
+    document.getElementById('fMensaje').value = '';
+    alert('¡Pedido publicado para todos! ✅');
+  }).catch((e)=>{
+    alert('Error al enviar: ' + e.message + '\nRevisa las Reglas en Firebase - deben estar en true y publicadas');
   });
-  document.getElementById('fCancion').value = '';
-  document.getElementById('fMensaje').value = '';
-  alert('¡Pedido publicado para todos! DJ Alfa ya lo ve ✅');
-  document.getElementById('pedidos').scrollIntoView({behavior:'smooth'});
 }
 </script>
 </body></html>
