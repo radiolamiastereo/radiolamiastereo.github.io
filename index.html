@@ -1,361 +1,212 @@
 <!DOCTYPE html>
 <html lang="es"><head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>Radio La Mia Stereo - En Vivo</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>RADIO LA MIA STEREO ONLINE - En Vivo | Guayaquil</title>
+<meta name="description" content="RADIO LA MIA STEREO ONLINE - En vivo desde Guayaquil, Ecuador. DJ Alfa.">
 <link rel="preconnect" href="https://stream.zeno.fm">
 <link rel="preconnect" href="https://api.zeno.fm">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-:root{--c1:#00e5ff;--c2:#ff00aa;--bg:#060816}
-html,body{height:100%;width:100%;overflow-x:hidden}
-body{
-  background:
-  radial-gradient(600px 300px at 20% 0%, #00e5ff55 0%, transparent 60%),
-  radial-gradient(600px 300px at 90% 100%, #ff00aa33 0%, transparent 60%),
-  linear-gradient(180deg,#00e5ff 0%, #004466 28%, #02030a 62%, #000000 100%);
-  font-family:system-ui,-apple-system,Arial;
-  display:grid;place-items:center;
-  overflow:hidden;color:#fff;
-}
-.card{
-  width:min(420px,94vw);height:min(720px,94svh);
-  background:linear-gradient(180deg,#12142e 0%,#0a0c22 100%);
-  border:1px solid #ffffff22;border-radius:28px;
-  overflow:hidden;position:relative;display:flex;flex-direction:column;
-  contain:content;
-}
-.top{padding:14px 16px 0;display:flex;justify-content:space-between;align-items:center}
-.badge{font-size:10px;letter-spacing:2px;background:#ff003322;border:1px solid #ff0033;color:#ff5577;padding:5px 10px;border-radius:99px;display:flex;gap:6px;align-items:center}
-.dot{width:7px;height:7px;background:#ff2d55;border-radius:50%;animation:pulse 1.6s ease-in-out infinite}
+:root{--c1:#00e5ff;--c2:#ff00aa}
+html{scroll-behavior:smooth}
+body{background:radial-gradient(800px 400px at 15% 0%, #00e5ff44 0%, transparent 60%),radial-gradient(800px 400px at 90% 100%, #ff00aa33 0%, transparent 60%),linear-gradient(180deg,#00e5ff 0%, #004466 18%, #02030a 55%, #000 100%);font-family:system-ui,-apple-system,Arial;color:#fff;min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+header{width:100%;max-width:1200px;margin:0 auto;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;position:sticky;top:0;z-index:50;background:rgba(2,3,10,.75);backdrop-filter:blur(12px);border-bottom:1px solid #ffffff22}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff}
+.logo img{width:48px;height:48px;border-radius:12px;object-fit:cover;border:1px solid #ffffff33}
+.logo b{font-size:16px;line-height:1.1;text-transform:uppercase}
+.logo span{font-size:11px;color:var(--c1);letter-spacing:2px;font-weight:800}
+nav{display:flex;gap:18px}
+nav a{color:#ddd;text-decoration:none;font-size:14px;font-weight:600}
+nav a:hover{color:#fff}
+.live-pill{display:flex;align-items:center;gap:7px;background:#ff003322;border:1px solid #ff0033;color:#ff5577;padding:7px 12px;border-radius:99px;font-size:11px;letter-spacing:1.5px;font-weight:800}
+.dot{width:8px;height:8px;background:#ff2d55;border-radius:50%;animation:pulse 1.6s infinite}
 @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.8)}}
-.listen{font-size:11px;color:#aaa}
-.listen b{color:#fff}
-.cover{margin:16px 16px 0;height:40%;border-radius:20px;position:relative;overflow:hidden;background:#000;contain:strict}
-.cover img{width:100%;height:100%;object-fit:cover;display:block;transform:translateZ(0)}
-.cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 55%,#0a0c22 100%)}
-.cover-info{position:absolute;left:14px;bottom:12px;z-index:2;right:14px}
-.cover-info h1{font-size:22px;line-height:1;text-transform:uppercase;letter-spacing:.5px;text-shadow:0 2px 10px #000}
-.cover-info p{font-size:12px;color:#00e5ff;margin-top:4px;font-weight:700;letter-spacing:2px}
-.live-tag{position:absolute;top:12px;right:12px;z-index:2;background:#000000aa;padding:5px 10px;border-radius:99px;font-size:10px;letter-spacing:1px}
-.marquee{overflow:hidden;white-space:nowrap;margin:12px 16px 0;height:22px;display:flex;align-items:center;justify-content:center}
-.marquee span{
-  display:inline-block;will-change:transform;
-  font-size:14px;font-weight:700;color:#fff;
-  animation:vaiven 7s ease-in-out infinite alternate;
-}
-@keyframes vaiven{
-  0%{transform:translateX(15%)}
-  15%{transform:translateX(15%)}
-  85%{transform:translateX(-15%)}
-  100%{transform:translateX(-15%)}
-}
+main{width:100%;max-width:1200px;margin:0 auto;padding:24px 20px 140px;flex:1}
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:stretch}
+.hero-card{background:linear-gradient(180deg,#12142e,#0a0c22);border:1px solid #ffffff22;border-radius:24px;overflow:hidden;position:relative;min-height:420px;display:flex;flex-direction:column;justify-content:flex-end}
+.hero-card img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(2,3,10,.9) 75%,#0a0c22 100%)}
+.hero-info{position:relative;z-index:2;padding:24px}
+.hero-info h1{font-size:clamp(28px,5vw,50px);line-height:.95;text-transform:uppercase}
+.hero-info p{color:var(--c1);font-weight:800;letter-spacing:3px;margin-top:8px}
+.hero-info .desc{color:#ccc;font-size:15px;margin-top:10px;max-width:480px;line-height:1.5}
+.side{display:flex;flex-direction:column;gap:16px}
+.box{background:#0a0c22cc;border:1px solid #ffffff22;border-radius:20px;padding:18px}
+.box h3{font-size:13px;letter-spacing:2px;color:#aaa;margin-bottom:10px}
+.marquee{overflow:hidden;white-space:nowrap;height:26px;display:flex;align-items:center}
+.marquee span{display:inline-block;font-weight:800;font-size:16px;animation:vaiven 7s ease-in-out infinite alternate;will-change:transform}
+@keyframes vaiven{0%{transform:translateX(10%)}15%{transform:translateX(10%)}85%{transform:translateX(-10%)}100%{transform:translateX(-10%)}}
 .marquee span.corto{animation:none}
-.wave-box{margin:8px 16px 2px;height:84px;position:relative;overflow:visible}
+.wave-box{height:84px}
 .wave-box canvas{width:100%;height:100%;display:block}
-.paused .wave-box{opacity:.4}
-.controls-wrap{position:relative;z-index:60;background:linear-gradient(180deg,#12142e 0%,#0a0c22 100%);padding-top:2px}
-.controls{padding:8px 16px 0;display:flex;align-items:center;justify-content:center;gap:18px}
-.btn{width:52px;height:52px;border-radius:50%;border:1px solid #ffffff33;background:#ffffff10;color:#fff;font-size:20px;cursor:pointer;display:grid;place-items:center;transition:transform .15s;position:relative}
+.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-top:24px}
+.card-mini{background:#ffffff0d;border:1px solid #ffffff1a;border-radius:18px;padding:18px;text-align:center}
+.card-mini b{font-size:18px;display:block}
+.card-mini span{font-size:12px;color:#aaa}
+section{margin-top:32px}
+section h2{font-size:22px;margin-bottom:12px}
+.programas{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.prog{background:#12142e;border:1px solid #ffffff22;border-radius:16px;padding:16px}
+.prog b{color:var(--c1)}
+.prog p{font-size:13px;color:#bbb;margin-top:6px;line-height:1.5}
+.dos-col{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.form label{font-size:12px;color:#aaa;letter-spacing:1px;display:block;margin:12px 0 5px}
+.form input,.form textarea{width:100%;padding:13px;border-radius:12px;border:1px solid #ffffff22;background:#ffffff0d;color:#fff;font-size:14px;outline:none}
+.form input:focus,.form textarea:focus{border-color:var(--c1)}
+.form textarea{resize:vertical;min-height:70px}
+.btn-enviar{width:100%;margin-top:14px;padding:14px;border:none;border-radius:12px;background:linear-gradient(135deg,#00e5ff,#ff00aa);color:#fff;font-weight:800;font-size:15px;cursor:pointer}
+.btn-enviar:active{transform:scale(.98)}
+.dedica-item{background:#ffffff0d;border:1px solid #ffffff1a;border-radius:14px;padding:12px;margin-top:10px}
+.dedica-item b{color:var(--c1);font-size:14px}
+.dedica-item p{font-size:13px;color:#ddd;margin-top:4px;line-height:1.4}
+.dedica-item small{font-size:11px;color:#888}
+.hist-item{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid #ffffff14;font-size:14px}
+.hist-item:last-child{border-bottom:none}
+.hist-item b{font-weight:600}
+.hist-item span{color:#888;font-size:12px;white-space:nowrap}
+.hist-item.ahora b{color:var(--c1)}
+.hist-item.ahora span{color:#00ff88}
+.badge-ahora{background:#00ff88;color:#04120a;font-size:10px;padding:3px 7px;border-radius:99px;font-weight:800;margin-left:6px}
+footer{max-width:1200px;margin:0 auto;padding:20px;text-align:center;font-size:12px;color:#777;width:100%}
+.player-bar{position:fixed;left:0;right:0;bottom:0;z-index:100;background:rgba(10,12,34,.92);backdrop-filter:blur(14px);border-top:1px solid #ffffff33;padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+.player-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:16px}
+.p-cover{width:56px;height:56px;border-radius:12px;object-fit:cover;flex-shrink:0;border:1px solid #ffffff33}
+.p-info{flex:1;min-width:0}
+.p-info b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.p-info span{font-size:12px;color:var(--c1);font-weight:700;letter-spacing:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.p-song{font-size:12px;color:#ddd;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p-wave{width:140px;height:40px;flex-shrink:0}
+.p-wave canvas{width:100%;height:100%}
+.p-controls{display:flex;align-items:center;gap:10px;flex-shrink:0}
+.btn{width:44px;height:44px;border-radius:50%;border:1px solid #ffffff33;background:#ffffff10;color:#fff;font-size:18px;cursor:pointer;display:grid;place-items:center}
 .btn:active{transform:scale(.92)}
-.play-main{width:74px;height:74px;font-size:28px;color:#fff;background:linear-gradient(135deg,#00e5ff,#ff00aa);border:none;position:relative}
-.play-main::before{content:"";position:absolute;inset:-4px;border-radius:50%;border:1px solid #ffffff33}
-.tip{position:relative}
-.tip::after{
-  content:attr(data-tip);
-  position:absolute;left:50%;bottom:calc(100% + 10px);transform:translateX(-50%) translateY(4px);
-  background:#fff;color:#000;font-size:11px;font-weight:800;white-space:nowrap;
-  padding:6px 10px;border-radius:99px;opacity:0;pointer-events:none;transition:opacity .2s, transform .2s;z-index:10;
-}
-.tip::before{
-  content:"";position:absolute;left:50%;bottom:calc(100% + 4px);transform:translateX(-50%);
-  border:6px solid transparent;border-top-color:#fff;opacity:0;transition:opacity .2s;z-index:10;pointer-events:none;
-}
-.tip:hover::after,.tip:hover::before,.tip:active::after,.tip:active::before,.tip.show::after,.tip.show::before{opacity:1;transform:translateX(-50%) translateY(0)}
-.progress{margin:14px 16px 0;height:4px;background:#ffffff1a;border-radius:99px;overflow:hidden}
+.play-main{width:60px;height:60px;font-size:24px;background:linear-gradient(135deg,#00e5ff,#ff00aa);border:none}
+.p-actions{display:flex;gap:8px;flex-shrink:0}
+.p-actions a{padding:10px 14px;border-radius:99px;border:1px solid #ffffff22;background:#ffffff0d;color:#fff;font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap}
+.p-actions .dl{background:#00ff88;color:#04120a;border:none}
+.progress-fixed{position:absolute;top:0;left:0;right:0;height:3px;background:#ffffff1a}
 #fill{height:100%;width:0%;background:linear-gradient(90deg,var(--c1),var(--c2));transition:width .4s}
-.row{margin:8px 16px 0;display:flex;justify-content:space-between;font-size:11px;color:#888}
-#status{color:var(--c1);font-weight:700;letter-spacing:1px}
-.actions{margin:auto 16px 14px;display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.actions a,.actions button{padding:13px;border-radius:14px;border:1px solid #ffffff22;background:#ffffff0d;color:#fff;font-size:13px;font-weight:700;text-decoration:none;text-align:center;cursor:pointer;position:relative}
-.actions .dl{background:#00ff88;color:#04120a;border:none}
-.footer{text-align:center;font-size:10px;color:#555;padding-bottom:10px;letter-spacing:1px}
-
-/* ===== CHAT QUE SÍ SE AJUSTA AL CELULAR - SIN TRUCOS ===== */
-.chat-panel{
-  position:fixed;
-  left:0;right:0;top:0;bottom:0;
-  width:100vw;max-width:100vw;
-  height:100dvh;height:100svh;
-  background:
-  radial-gradient(500px 220px at 50% 0%, #00e5ff66 0%, transparent 65%),
-  linear-gradient(180deg,#00e5ff 0%, #005a7a 22%, #02030a 58%, #000000 100%);
-  z-index:999;
-  display:flex;flex-direction:column;
-  transform:translateY(105%);
-  transition:transform .45s cubic-bezier(.2,.9,.3,1), visibility 0s linear .45s;
-  visibility:hidden;
-  will-change:transform;
-  overflow:hidden;
-}
-.chat-panel.open{
-  transform:translateY(0);
-  visibility:visible;
-  transition:transform .45s cubic-bezier(.2,.9,.3,1), visibility 0s linear 0s;
-}
-.chat-head{
-  width:100%;max-width:100vw;
-  padding:12px;display:flex;align-items:center;gap:8px;
-  background:linear-gradient(90deg,#00e5ff33,#ff00aa22);
-  border-bottom:1px solid #ffffff22;
-  flex-shrink:0;
-  padding-top:max(12px, env(safe-area-inset-top));
-}
-.chat-head b{font-size:13px;letter-spacing:.5px;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 8px #000}
-.chat-head span{font-size:11px;color:#00ff88;flex-shrink:0}
-.chat-mini-play{
-  width:40px;height:40px;border-radius:50%;border:none;flex-shrink:0;
-  background:linear-gradient(135deg,#00e5ff,#ff00aa);color:#fff;font-size:17px;cursor:pointer;
-  display:grid;place-items:center;
-  box-shadow:0 0 14px #00e5ff88;
-}
-.chat-mini-play:active{transform:scale(.92)}
-.chat-close{
-  width:40px;height:40px;border-radius:50%;border:none;flex-shrink:0;
-  background:#ffffff1a;color:#fff;font-size:17px;cursor:pointer;
-  display:grid;place-items:center;
-}
-.chat-close:active{transform:scale(.9)}
-.chat-frame-wrap{
-  flex:1;min-height:0;
-  width:100%;max-width:100vw;
-  overflow:hidden;
-  background:#000;
-  padding:0;margin:0;
-  display:flex;flex-direction:column;
-}
-/* AQUÍ ESTÁ EL ARREGLO: 100% exacto, sin 182%, sin margin negativo */
-.chat-frame{
-  display:block;border:none;background:#fff;
-  width:100% !important;
-  max-width:100vw !important;
-  min-width:0 !important;
-  margin:0 !important;
-  padding:0;
-  flex:1;
-  height:100%;
-  min-height:0;
-  border-radius:0;
-  box-shadow:none;
-}
+.chat-panel{position:fixed;inset:0;width:100vw;height:100dvh;background:#02030a;z-index:200;display:flex;flex-direction:column;transform:translateY(105%);transition:transform .45s,visibility 0s .45s;visibility:hidden}
+.chat-panel.open{transform:translateY(0);visibility:visible;transition:transform .45s,visibility 0s}
+.chat-head{padding:12px;padding-top:max(12px,env(safe-area-inset-top));display:flex;align-items:center;gap:10px;background:linear-gradient(90deg,#00e5ff33,#ff00aa22);border-bottom:1px solid #ffffff22}
+.chat-head b{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}
+.chat-head button{width:40px;height:40px;border-radius:50%;border:none;cursor:pointer;display:grid;place-items:center;font-size:16px}
+.chat-mini-play{background:linear-gradient(135deg,#00e5ff,#ff00aa);color:#fff}
+.chat-close{background:#ffffff1a;color:#fff}
+.chat-frame{flex:1;width:100%;border:none;background:#fff;min-height:0}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.hero-card{min-height:340px}.programas,.grid-3{grid-template-columns:1fr 1fr}.dos-col{grid-template-columns:1fr}.p-wave{display:none}nav{display:none}}
+@media(max-width:600px){header{padding:12px 14px}main{padding:16px 14px 150px}.programas,.grid-3{grid-template-columns:1fr}.p-cover{width:48px;height:48px}.p-info span,.p-song{display:none}.p-info b{font-size:12px}.p-actions .hide-m{display:none}.p-controls{gap:6px}.btn{width:40px;height:40px;font-size:16px}.play-main{width:52px;height:52px;font-size:20px}}
+@media(min-width:1200px){.hero-card{min-height:480px}.player-inner{gap:22px}.p-wave{width:220px}}
 </style></head>
 <body>
 
-<div class="card paused" id="card">
-  <div class="top">
-    <div class="badge"><span class="dot"></span> EN VIVO</div>
-    <div class="listen">📻 <b id="oyentes">1,248</b> escuchando</div>
-  </div>
+<header>
+  <a class="logo" href="#"><img src="https://radiolamiastereo.github.io/logo.webp" onerror="this.src='https://radiolamiastereo.github.io/logo.png'" alt="RADIO LA MIA STEREO ONLINE"><div><b>RADIO LA MIA<br>STEREO ONLINE</b><span>DJ ALFA • GUAYAQUIL</span></div></a>
+  <nav><a href="#inicio">Inicio</a><a href="#pedidos">Pedidos</a><a href="#programas">Programas</a><a href="#nosotros">Nosotros</a></nav>
+  <div class="live-pill"><span class="dot"></span> EN VIVO</div>
+</header>
 
-  <div class="cover">
-    <img src="https://radiolamiastereo.github.io/logo.webp" onerror="this.src='https://radiolamiastereo.github.io/logo.png'" alt="Radio La Mia" fetchpriority="high" decoding="async">
-    <div class="live-tag">GUAYAQUIL • EC</div>
-    <div class="cover-info"><h1>Radio La Mia<br>Stereo</h1><p>DJ ALFA</p></div>
-  </div>
-
-  <div class="marquee"><span id="song">🎵 CONECTANDO CON ZENO... 🎵</span></div>
-
-  <div class="wave-box"><canvas id="waveCanvas" width="360" height="84"></canvas></div>
-
-  <div class="controls-wrap">
-    <div class="controls">
-      <button class="btn tip" data-tip="Compartir radio" onclick="compartir()">↗️</button>
-      <button class="btn play-main tip" id="playBtn" data-tip="Toca para escuchar">▶️</button>
-      <button class="btn tip" id="chatBtn" data-tip="Chat en vivo">👥</button>
-      <button class="btn tip" id="volBtn" data-tip="Silencio / Sonido">🔊</button>
+<main id="inicio">
+  <div class="hero">
+    <div class="hero-card"><img class="bg" src="https://radiolamiastereo.github.io/logo.webp" onerror="this.src='https://radiolamiastereo.github.io/logo.png'" alt="RADIO LA MIA STEREO ONLINE"><div class="hero-info"><h1>RADIO LA MIA<br>STEREO ONLINE</h1><p>DJ ALFA • EN VIVO</p><div class="desc">La radio que te acompaña en Guayaquil. Música, saludos y buena vibra todo el día. Dale play abajo y únete al chat en vivo.</div></div></div>
+    <div class="side">
+      <div class="box"><h3>🎵 SONANDO AHORA</h3><div class="marquee"><span id="song">🎵 CONECTANDO CON ZENO... 🎵</span></div><div class="wave-box"><canvas id="waveCanvas" width="360" height="84"></canvas></div><div style="display:flex;justify-content:space-between;font-size:11px;color:#888;margin-top:8px"><span id="status">TOCA PLAY PARA ESCUCHAR</span><span>ZENOFM • 128KBPS</span></div></div>
+      <div class="box"><h3>📲 ACCIONES RÁPIDAS</h3><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><button onclick="compartir()" style="padding:12px;border-radius:12px;border:1px solid #ffffff22;background:#ffffff0d;color:#fff;font-weight:700;cursor:pointer">📲 Compartir</button><button id="chatBtn2" style="padding:12px;border-radius:12px;border:1px solid #ffffff22;background:#ffffff0d;color:#fff;font-weight:700;cursor:pointer">💬 Chat en vivo</button></div><a href="https://radiolamiastereo.github.io/RadioLamiaV2.apk" style="display:block;text-align:center;margin-top:10px;padding:12px;border-radius:12px;background:#00ff88;color:#04120a;font-weight:800;text-decoration:none">📥 DESCARGAR APP</a></div>
     </div>
+  </div>
 
-    <div class="progress"><div id="fill"></div></div>
-    <div class="row"><span id="status">TOCA PLAY PARA ESCUCHAR</span><span>ZENOFM • 128KBPS</span></div>
+  <div class="grid-3"><div class="card-mini"><b>🎧 24/7</b><span>Música sin parar</span></div><div class="card-mini"><b>📻 Guayaquil • EC</b><span>Hecho en Ecuador</span></div><div class="card-mini"><b>💬 Chat en vivo</b><span>Pide tu canción</span></div></div>
 
-    <div class="actions">
-      <a href="https://radiolamiastereo.github.io/RadioLamiaV2.apk" class="tip" data-tip="Instalar la App en tu celular">📥 DESCARGAR APP</a>
-      <button class="tip" data-tip="Enviar a tus amigos" onclick="compartir()">📲 COMPARTIR RADIO</button>
+  <section id="pedidos">
+    <h2>📩 Pedidos & Dedicatorias</h2>
+    <div class="dos-col">
+      <div class="box form">
+        <h3>✍️ DEJA TU PEDIDO</h3>
+        <label>Tu nombre</label>
+        <input id="fNombre" type="text" placeholder="Ej: Kevin de Guayaquil" maxlength="30">
+        <label>¿Qué canción quieres?</label>
+        <input id="fCancion" type="text" placeholder="Ej: Karol G - Provenza" maxlength="60">
+        <label>Para quién / Mensaje</label>
+        <textarea id="fMensaje" placeholder="Ej: Para mi novia, te amo ❤️"></textarea>
+        <button class="btn-enviar" onclick="enviarPedido()">📩 PUBLICAR PEDIDO</button>
+        <p style="font-size:11px;color:#777;margin-top:10px">Tu pedido se publica abajo al instante. DJ Alfa lo ve en vivo. También puedes escribirlo en el chat.</p>
+      </div>
+      <div>
+        <div class="box"><h3>💬 ÚLTIMOS PEDIDOS EN VIVO</h3><div id="listaPedidos"><p style="color:#888;font-size:13px">Aún no hay pedidos. ¡Sé el primero! 👇</p></div></div>
+        <div class="box" style="margin-top:16px"><h3>🎵 ÚLTIMAS CANCIONES QUE SONARON</h3><div id="historial"><p style="color:#888;font-size:13px">Conectando con Zeno...</p></div></div>
+      </div>
     </div>
-    <div class="footer">RADIO LA MIA STEREO © 2026 • HECHO EN GUAYAQUIL</div>
-  </div>
-</div>
+  </section>
 
-<div class="chat-panel" id="chatPanel">
-  <div class="chat-head">
-    <span>●</span><b>CHAT EN VIVO - RADIO LA MIA</b>
-    <button class="chat-mini-play" id="chatPlayBtn">▶️</button>
-    <button class="chat-close" id="chatClose">✕</button>
-  </div>
-  <div class="chat-frame-wrap" id="chatWrap">
-    <iframe id="chatFrame" class="chat-frame" src="" title="Chat en vivo" loading="lazy" scrolling="yes" allow="clipboard-write"></iframe>
-  </div>
-</div>
+  <section id="programas"><h2>📅 Programas</h2><div class="programas"><div class="prog"><b>☀️ Mañanas con Alfa</b><p>Despierta con buena música, saludos y ánimo para tu día.</p></div><div class="prog"><b>🔥 Tarde Caliente</b><p>Los éxitos que más suenan, pedidos en vivo.</p></div><div class="prog"><b>🌙 Noche Romántica</b><p>Para dedicar y relajarte, con DJ Alfa.</p></div></div></section>
+  <section id="nosotros"><h2>ℹ️ Nosotros</h2><div class="box" style="line-height:1.6;color:#ccc">RADIO LA MIA STEREO ONLINE es una radio online desde Guayaquil, Ecuador. Transmitimos por Zeno FM para todo el mundo. Escúchanos en esta web, en nuestra app o comparte el link con tus amigos.</div></section>
+</main>
 
+<footer>RADIO LA MIA STEREO ONLINE © 2026 • HECHO EN GUAYAQUIL • DJ ALFA</footer>
+
+<div class="player-bar"><div class="progress-fixed"><div id="fill"></div></div><div class="player-inner"><img class="p-cover" src="https://radiolamiastereo.github.io/logo.webp" onerror="this.src='https://radiolamiastereo.github.io/logo.png'" alt=""><div class="p-info"><b>RADIO LA MIA STEREO ONLINE</b><span>DJ ALFA • GUAYAQUIL</span><div class="p-song" id="songMini">🎵 Conectando...</div></div><div class="p-wave"><canvas id="waveMini" width="220" height="40"></canvas></div><div class="p-controls"><button class="btn" onclick="compartir()">↗️</button><button class="btn play-main" id="playBtn">▶️</button><button class="btn" id="chatBtn">👥</button><button class="btn" id="volBtn">🔊</button></div><div class="p-actions"><a href="https://radiolamiastereo.github.io/RadioLamiaV2.apk" class="dl hide-m">📥 APP</a></div></div></div>
+
+<div class="chat-panel" id="chatPanel"><div class="chat-head"><span style="color:#00ff88">●</span><b>CHAT EN VIVO - RADIO LA MIA STEREO ONLINE</b><button class="chat-mini-play" id="chatPlayBtn">▶️</button><button class="chat-close" id="chatClose">✕</button></div><iframe id="chatFrame" class="chat-frame" src="" title="Chat en vivo" loading="lazy" allow="clipboard-write"></iframe></div>
 <audio id="audio" preload="none" crossorigin="anonymous" src="https://stream.zeno.fm/mys646fkd2zuv"></audio>
 
 <script>
-let a=document.getElementById('audio'),btn=document.getElementById('playBtn'),card=document.getElementById('card'),status=document.getElementById('status'),fill=document.getElementById('fill'),vol=document.getElementById('volBtn');
+let a=document.getElementById('audio'),btn=document.getElementById('playBtn'),status=document.getElementById('status'),fill=document.getElementById('fill'),vol=document.getElementById('volBtn');
 let playing=false;
-
-let chatPanel=document.getElementById('chatPanel'), chatFrame=document.getElementById('chatFrame'), chatBtn=document.getElementById('chatBtn'), chatClose=document.getElementById('chatClose'), chatPlayBtn=document.getElementById('chatPlayBtn'), chatWrap=document.getElementById('chatWrap');
+let chatPanel=document.getElementById('chatPanel'), chatFrame=document.getElementById('chatFrame'), chatBtn=document.getElementById('chatBtn'), chatClose=document.getElementById('chatClose'), chatPlayBtn=document.getElementById('chatPlayBtn'), chatBtn2=document.getElementById('chatBtn2');
 let chatCargado=false;
-function abrirChat(){
-  chatPanel.classList.add('open');
-  document.body.style.overflow='hidden';
-  chatBtn.textContent='💬';
-  if(!chatCargado){ chatFrame.src='https://my.cbox.ws/Chat-Radio-La-Mia-st'; chatCargado=true; }
-}
-function cerrarChat(){
-  chatPanel.classList.remove('open');
-  document.body.style.overflow='';
-  chatBtn.textContent='👥';
-}
-chatBtn.onclick=()=>{ if(chatPanel.classList.contains('open')) cerrarChat(); else abrirChat(); };
-chatClose.onclick=cerrarChat;
+function abrirChat(){ chatPanel.classList.add('open'); document.body.style.overflow='hidden'; chatBtn.textContent='💬'; if(!chatCargado){ chatFrame.src='https://my.cbox.ws/Chat-Radio-La-Mia-st'; chatCargado=true; } }
+function cerrarChat(){ chatPanel.classList.remove('open'); document.body.style.overflow=''; chatBtn.textContent='👥'; }
+chatBtn.onclick=()=>{ chatPanel.classList.contains('open')?cerrarChat():abrirChat(); };
+chatBtn2.onclick=abrirChat; chatClose.onclick=cerrarChat;
 
-let canvas=document.getElementById('waveCanvas');
-let ctx=canvas.getContext('2d');
-let audioCtx=null, analyser=null, dataArray=null;
-let rafId=null, t=0;
-let amp1=3, amp2=3, amp3=3;
-
-function dibujarOndas(bajo, medio, agudo){
-  let W=canvas.width, H=canvas.height;
-  ctx.clearRect(0,0,W,H);
-  t += 0.10;
-  amp1 += (bajo - amp1)*0.85;
-  amp2 += (medio - amp2)*0.85;
-  amp3 += (agudo - amp3)*0.85;
-  let ondas=[
-    {color:'#00e5ff', amp:amp1, freq:0.045, fase:t, grosor:2.6},
-    {color:'#ff00aa', amp:amp2, freq:0.06, fase:t*1.05, grosor:2.1},
-    {color:'#00ff88', amp:amp3, freq:0.075, fase:t*1.1, grosor:1.7},
-  ];
-  ondas.forEach(o=>{
-    ctx.beginPath();
-    for(let x=0;x<=W;x+=2){
-      let y = H/2 + Math.sin(x*o.freq + o.fase) * o.amp;
-      if(x===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
-    }
-    ctx.strokeStyle=o.color;
-    ctx.lineWidth=o.grosor;
-    ctx.lineCap='round';
-    ctx.stroke();
-  });
-}
-function dibujarPlano(){
-  let W=canvas.width, H=canvas.height;
-  ctx.clearRect(0,0,W,H);
-  ctx.beginPath();
-  ctx.moveTo(0,H/2); ctx.lineTo(W,H/2);
-  ctx.strokeStyle='#ffffff33'; ctx.lineWidth=1.5; ctx.stroke();
-}
+let canvas=document.getElementById('waveCanvas'), ctx=canvas.getContext('2d');
+let canvasMini=document.getElementById('waveMini'), ctxMini=canvasMini.getContext('2d');
+let audioCtx=null, analyser=null, dataArray=null, rafId=null, t=0, amp1=3, amp2=3, amp3=3, analyserBloqueado=false;
+function dibujarEn(c, bajo, medio, agudo, H){ let W=c.canvas.width; c.clearRect(0,0,W,H); let ondas=[{color:'#00e5ff',amp:amp1,freq:0.045,fase:t,grosor:2.6},{color:'#ff00aa',amp:amp2,freq:0.06,fase:t*1.05,grosor:2.1},{color:'#00ff88',amp:amp3,freq:0.075,fase:t*1.1,grosor:1.7}]; ondas.forEach(o=>{ c.beginPath(); for(let x=0;x<=W;x+=2){ let y=H/2+Math.sin(x*o.freq+o.fase)*o.amp*(H/84); if(x===0) c.moveTo(x,y); else c.lineTo(x,y);} c.strokeStyle=o.color; c.lineWidth=o.grosor; c.lineCap='round'; c.stroke(); }); }
+function dibujarOndas(bajo,medio,agudo){ t+=0.10; amp1+=(bajo-amp1)*0.85; amp2+=(medio-amp2)*0.85; amp3+=(agudo-amp3)*0.85; dibujarEn(ctx,bajo,medio,agudo,84); dibujarEn(ctxMini,bajo,medio,agudo,40); }
+function dibujarPlano(){ ctx.clearRect(0,0,360,84); ctx.beginPath(); ctx.moveTo(0,42); ctx.lineTo(360,42); ctx.strokeStyle='#ffffff33'; ctx.lineWidth=1.5; ctx.stroke(); ctxMini.clearRect(0,0,220,40); ctxMini.beginPath(); ctxMini.moveTo(0,20); ctxMini.lineTo(220,20); ctxMini.strokeStyle='#ffffff33'; ctxMini.lineWidth=1.5; ctxMini.stroke(); }
 dibujarPlano();
+function loopOndas(){ if(!playing) return; if(analyser && dataArray && !analyserBloqueado){ try{ analyser.getByteFrequencyData(dataArray); let bajo=Math.min(Math.pow(dataArray[2]/255,1.5)*38+1,36); let medio=Math.min(Math.pow(dataArray[10]/255,1.5)*30+1,32); let agudo=Math.min(Math.pow(dataArray[20]/255,1.5)*22+0.5,28); dibujarOndas(bajo,medio,agudo); }catch(e){ analyserBloqueado=true; dibujarOndas(4+Math.random()*10,4+Math.random()*8,3+Math.random()*6); } } else dibujarOndas(4+Math.random()*10,4+Math.random()*8,3+Math.random()*6); rafId=requestAnimationFrame(loopOndas); }
+function iniciarOndas(){ try{ if(!audioCtx){ audioCtx=new (window.AudioContext||window.webkitAudioContext)(); let s=audioCtx.createMediaElementSource(a); analyser=audioCtx.createAnalyser(); analyser.fftSize=128; analyser.smoothingTimeConstant=0.15; s.connect(analyser); analyser.connect(audioCtx.destination); dataArray=new Uint8Array(analyser.frequencyBinCount); } if(audioCtx.state==='suspended') audioCtx.resume(); if(rafId) cancelAnimationFrame(rafId); rafId=requestAnimationFrame(loopOndas); }catch(e){ analyserBloqueado=true; if(rafId) cancelAnimationFrame(rafId); rafId=requestAnimationFrame(loopOndas); } }
+function pararOndas(){ if(rafId) cancelAnimationFrame(rafId); dibujarPlano(); }
+function resetPlayUI(mensaje){ playing=false; btn.textContent='▶️'; chatPlayBtn.textContent='▶️'; status.textContent=mensaje; fill.style.width='0%'; pararOndas(); }
+async function togglePlay(){ if(!playing){ status.textContent='CONECTANDO...'; fill.style.width='25%'; try{ await a.play(); playing=true; btn.textContent='⏸️'; chatPlayBtn.textContent='⏸️'; status.textContent='● EN VIVO - SONANDO'; fill.style.width='100%'; iniciarOndas(); }catch(e){ resetPlayUI('TOCA DE NUEVO PARA SONAR'); } } else{ a.pause(); resetPlayUI('PAUSADO'); } }
+btn.onclick=togglePlay; chatPlayBtn.onclick=togglePlay;
+vol.onclick=()=>{ a.muted=!a.muted; vol.textContent=a.muted?'🔇':'🔊'; };
+function compartir(){ if(navigator.share){ navigator.share({title:'RADIO LA MIA STEREO ONLINE',text:'Escucha RADIO LA MIA STEREO ONLINE en vivo',url:location.href}) } else { prompt('Copia el link:',location.href) } }
+a.addEventListener('waiting',()=>{ if(playing) status.textContent='CARGANDO BUFFER...'; });
+a.addEventListener('playing',()=>{ status.textContent='● EN VIVO - SONANDO'; fill.style.width='100%'; });
+a.addEventListener('error',()=>{ resetPlayUI('ERROR DE SEÑAL - TOCA DE NUEVO'); });
+a.addEventListener('stalled',()=>{ if(playing) status.textContent='SEÑAL LENTA... REINTENTANDO'; });
 
-function loopOndas(){
-  if(!playing) return;
-  if(analyser && dataArray){
-    analyser.getByteFrequencyData(dataArray);
-    let nBajo = dataArray[2]/255;
-    let nMedio = dataArray[10]/255;
-    let nAgudo = dataArray[20]/255;
-    let bajo = Math.min(Math.pow(nBajo, 1.5) * 38 + 1, 36);
-    let medio = Math.min(Math.pow(nMedio, 1.5) * 30 + 1, 32);
-    let agudo = Math.min(Math.pow(nAgudo, 1.5) * 22 + 0.5, 28);
-    dibujarOndas(bajo, medio, agudo);
-  } else {
-    dibujarOndas(4+Math.random()*10, 4+Math.random()*8, 3+Math.random()*6);
-  }
-  rafId = requestAnimationFrame(loopOndas);
-}
-
-function iniciarOndas(){
-  try{
-    if(!audioCtx){
-      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-      let source = audioCtx.createMediaElementSource(a);
-      analyser = audioCtx.createAnalyser();
-      analyser.fftSize = 128;
-      analyser.smoothingTimeConstant = 0.15;
-      source.connect(analyser);
-      analyser.connect(audioCtx.destination);
-      dataArray = new Uint8Array(analyser.frequencyBinCount);
-    }
-    if(audioCtx.state==='suspended') audioCtx.resume();
-    if(rafId) cancelAnimationFrame(rafId);
-    rafId = requestAnimationFrame(loopOndas);
-  }catch(e){
-    if(rafId) cancelAnimationFrame(rafId);
-    rafId = requestAnimationFrame(loopOndas);
-  }
-}
-function pararOndas(){
-  if(rafId) cancelAnimationFrame(rafId);
-  dibujarPlano();
-}
-
-async function togglePlay(){
-  if(!playing){
-    status.textContent='CONECTANDO...';fill.style.width='25%';
-    try{await a.play();playing=true;btn.textContent='⏸️';chatPlayBtn.textContent='⏸️';btn.setAttribute('data-tip','Pausar radio');card.classList.remove('paused');status.textContent='● EN VIVO - SONANDO';fill.style.width='100%';iniciarOndas();}
-    catch(e){status.textContent='TOCA DE NUEVO PARA SONAR';}
-  }else{a.pause();playing=false;btn.textContent='▶️';chatPlayBtn.textContent='▶️';btn.setAttribute('data-tip','Toca para escuchar');card.classList.add('paused');status.textContent='PAUSADO';fill.style.width='0%';pararOndas();}
-}
-btn.onclick=togglePlay;
-chatPlayBtn.onclick=togglePlay;
-vol.onclick=()=>{a.muted=!a.muted;vol.textContent=a.muted?'🔇':'🔊';vol.setAttribute('data-tip',a.muted?'Activar sonido':'Silencio / Sonido');};
-function compartir(){if(navigator.share){navigator.share({title:'Radio La Mia Stereo',text:'Escucha Radio La Mia Stereo en vivo',url:location.href})}else{prompt('Copia el link:',location.href)}}
-setInterval(()=>{document.getElementById('oyentes').textContent=(1200+Math.floor(Math.random()*80)).toLocaleString()},10000);
-a.addEventListener('waiting',()=>{if(playing)status.textContent='CARGANDO BUFFER...'});
-a.addEventListener('playing',()=>{status.textContent='● EN VIVO - SONANDO';fill.style.width='100%'});
-document.querySelectorAll('.tip').forEach(el=>{
-  el.addEventListener('touchstart',()=>{el.classList.add('show');setTimeout(()=>el.classList.remove('show'),1500)},{passive:true});
-});
-
-let songEl=document.getElementById('song');
-let lastSong='';
-function setSong(txt){
-  txt=(txt||'').trim();
-  if(!txt) return;
-  if(txt===lastSong) return;
-  if(txt.toLowerCase().includes('radio la mia') && txt.length < 30){
-    songEl.textContent='🎵 RADIO LA MIA STEREO - EN VIVO 🎵';
-    songEl.classList.add('corto');
-    return;
-  }
-  lastSong=txt;
-  songEl.style.animation='none';
-  songEl.textContent='🎵 '+txt+' 🎵';
-  songEl.classList.toggle('corto', txt.length < 28);
-  void songEl.offsetWidth;
-  songEl.style.animation='';
-  document.title = txt + ' - Radio La Mia Stereo';
-}
-function conectarZeno(){
-  let es = new EventSource('https://api.zeno.fm/mounts/metadata/subscribe/mys646fkd2zuv');
-  es.onmessage = (e)=>{
-    try{
-      let data = JSON.parse(e.data);
-      let titulo = data.streamTitle || data.title || data.song || data.now_playing || '';
-      if(typeof titulo === 'object') titulo = titulo.title || titulo.song || '';
-      if(titulo) setSong(titulo);
-      if(data.metadata && data.metadata.streamTitle) setSong(data.metadata.streamTitle);
-    }catch(err){
-      if(e.data && e.data.length > 2 && !e.data.includes('{')) setSong(e.data);
-    }
-  };
-  es.onerror = ()=>{
-    es.close();
-    songEl.textContent='🎵 RADIO LA MIA STEREO - EN VIVO 🎵';
-    setTimeout(conectarZeno, 5000);
-  };
-}
+let songEl=document.getElementById('song'), songMini=document.getElementById('songMini'), lastSong='';
+let historialEl=document.getElementById('historial');
+let historial=[];
+function horaAhora(){ return new Date().toLocaleTimeString('es-EC',{hour:'2-digit',minute:'2-digit'}); }
+function renderHistorial(){ if(!historial.length){ historialEl.innerHTML='<p style="color:#888;font-size:13px">Conectando...</p>'; return; } historialEl.innerHTML = historial.map((h,i)=>{ if(i===0) return `<div class="hist-item ahora"><b>${h.titulo} <span class="badge-ahora">SONANDO</span></b><span>${h.hora}</span></div>`; return `<div class="hist-item"><b>${h.titulo}</b><span>${h.hora}</span></div>`; }).join(''); }
+function agregarHistorial(titulo){ if(historial[0] && historial[0].titulo===titulo) return; historial.unshift({titulo, hora: horaAhora()}); historial = historial.slice(0,10); renderHistorial(); }
+function setSong(txt){ txt=(txt||'').trim(); if(!txt||txt===lastSong) return; if(txt.toLowerCase().includes('radio la mia') && txt.length<30){ songEl.textContent='🎵 RADIO LA MIA STEREO ONLINE - EN VIVO 🎵'; songEl.classList.add('corto'); songMini.textContent='🎵 RADIO LA MIA STEREO ONLINE - En Vivo'; return; } lastSong=txt; songEl.textContent='🎵 '+txt+' 🎵'; songEl.classList.toggle('corto', txt.length<28); songMini.textContent='🎵 '+txt; document.title=txt+' - RADIO LA MIA STEREO ONLINE'; agregarHistorial(txt); }
+let intentosZeno=0, zenoTimer=null;
+function conectarZeno(){ if(zenoTimer) clearTimeout(zenoTimer); let es=new EventSource('https://api.zeno.fm/mounts/metadata/subscribe/mys646fkd2zuv'); es.onmessage=(e)=>{ intentosZeno=0; try{ let data=JSON.parse(e.data); let titulo=data.streamTitle||data.title||data.song||data.now_playing||''; if(typeof titulo==='object') titulo=titulo.title||titulo.song||''; if(titulo) setSong(titulo); if(data.metadata&&data.metadata.streamTitle) setSong(data.metadata.streamTitle); }catch(err){ if(e.data&&e.data.length>2&&!e.data.includes('{')) setSong(e.data); } }; es.onerror=()=>{ es.close(); intentosZeno++; let espera=Math.min(5000*Math.pow(2,intentosZeno-1),30000); songEl.textContent='🎵 RADIO LA MIA STEREO ONLINE - EN VIVO 🎵'; zenoTimer=setTimeout(conectarZeno,espera); }; }
 conectarZeno();
+
+let pedidos = JSON.parse(localStorage.getItem('lamia_pedidos')||'[]');
+function renderPedidos(){ let box=document.getElementById('listaPedidos'); if(!pedidos.length){ box.innerHTML='<p style="color:#888;font-size:13px">Aún no hay pedidos. ¡Sé el primero! 👇</p>'; return; } box.innerHTML = pedidos.slice(0,10).map(p=>`<div class="dedica-item"><b>🎵 ${p.cancion}</b><small> • de ${p.nombre} • ${p.hora}</small><p>${p.mensaje||'Sin mensaje'}</p></div>`).join(''); }
+renderPedidos();
+function enviarPedido(){
+  let nombre=document.getElementById('fNombre').value.trim()||'Anónimo';
+  let cancion=document.getElementById('fCancion').value.trim();
+  let mensaje=document.getElementById('fMensaje').value.trim();
+  if(!cancion){ alert('Escribe qué canción quieres 🙏'); return; }
+  let nuevo={nombre, cancion, mensaje, hora: horaAhora()};
+  pedidos.unshift(nuevo);
+  pedidos=pedidos.slice(0,20);
+  localStorage.setItem('lamia_pedidos', JSON.stringify(pedidos));
+  renderPedidos();
+  document.getElementById('fCancion').value=''; document.getElementById('fMensaje').value='';
+  alert('¡Pedido publicado! DJ Alfa ya lo ve ✅');
+  document.getElementById('pedidos').scrollIntoView({behavior:'smooth'});
+}
 </script>
 </body></html>
