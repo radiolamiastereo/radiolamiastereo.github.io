@@ -4,8 +4,6 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>RADIO LA MIA STEREO ONLINE - En Vivo | Guayaquil</title>
 <meta name="description" content="RADIO LA MIA STEREO ONLINE - En vivo desde Guayaquil, Ecuador. DJ Alfa.">
-<link rel="preconnect" href="https://stream.zeno.fm">
-<link rel="preconnect" href="https://api.zeno.fm">
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js"></script>
 <style>
@@ -102,24 +100,20 @@ footer{max-width:1200px;margin:0 auto;padding:20px;text-align:center;font-size:1
 @media(min-width:1200px){.hero-card{min-height:480px}.player-inner{gap:22px}.p-wave{width:220px}}
 </style></head>
 <body>
-
 <header>
   <a class="logo" href="#"><img src="https://radiolamiastereo.github.io/logo.webp" onerror="this.src='https://radiolamiastereo.github.io/logo.png'" alt="RADIO LA MIA STEREO ONLINE"><div><b>RADIO LA MIA<br>STEREO ONLINE</b><span>DJ ALFA • GUAYAQUIL</span></div></a>
   <nav><a href="#inicio">Inicio</a><a href="#pedidos">Pedidos</a><a href="#programas">Programas</a><a href="#nosotros">Nosotros</a></nav>
   <div class="live-pill"><span class="dot"></span> EN VIVO</div>
 </header>
-
 <main id="inicio">
   <div class="hero">
     <div class="hero-card"><img class="bg" src="https://radiolamiastereo.github.io/logo.webp" onerror="this.src='https://radiolamiastereo.github.io/logo.png'" alt="RADIO LA MIA STEREO ONLINE"><div class="hero-info"><h1>RADIO LA MIA<br>STEREO ONLINE</h1><p>DJ ALFA • EN VIVO</p><div class="desc">La radio que te acompaña en Guayaquil. Música, saludos y buena vibra todo el día. Dale play abajo y únete al chat en vivo.</div></div></div>
     <div class="side">
-      <div class="box"><h3>🎵 SONANDO AHORA</h3><div class="marquee"><span id="song">🎵 CONECTANDO CON ZENO... 🎵</span></div><div class="wave-box"><canvas id="waveCanvas" width="360" height="84"></canvas></div><div style="display:flex;justify-content:space-between;font-size:11px;color:#888;margin-top:8px"><span id="status">TOCA PLAY PARA ESCUCHAR</span><span>ZENOFM • 128KBPS</span></div></div>
+      <div class="box"><h3>🎵 SONANDO AHORA</h3><div class="marquee"><span id="song">🎵 RADIO LA MIA STEREO ONLINE - EN VIVO 🎵</span></div><div class="wave-box"><canvas id="waveCanvas" width="360" height="84"></canvas></div><div style="display:flex;justify-content:space-between;font-size:11px;color:#888;margin-top:8px"><span id="status">CONECTANDO...</span><span>EN VIVO • MP3 196KBPS</span></div></div>
       <div class="box"><h3>📲 ACCIONES RÁPIDAS</h3><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><button onclick="compartir()" style="padding:12px;border-radius:12px;border:1px solid #ffffff22;background:#ffffff0d;color:#fff;font-weight:700;cursor:pointer">📲 Compartir</button><button id="chatBtn2" style="padding:12px;border-radius:12px;border:1px solid #ffffff22;background:#ffffff0d;color:#fff;font-weight:700;cursor:pointer">💬 Chat en vivo</button></div><a href="https://radiolamiastereo.github.io/RadioLamiaV2.apk" style="display:block;text-align:center;margin-top:10px;padding:12px;border-radius:12px;background:#00ff88;color:#04120a;font-weight:800;text-decoration:none">📥 DESCARGAR APP</a></div>
     </div>
   </div>
-
   <div class="grid-3"><div class="card-mini"><b>🎧 24/7</b><span>Música sin parar</span></div><div class="card-mini"><b>📻 Guayaquil • EC</b><span>Hecho en Ecuador</span></div><div class="card-mini"><b>💬 Chat en vivo</b><span>Pide tu canción</span></div></div>
-
   <section id="pedidos">
     <h2>📩 Pedidos & Dedicatorias - Para Todos</h2>
     <div class="dos-col">
@@ -136,23 +130,21 @@ footer{max-width:1200px;margin:0 auto;padding:20px;text-align:center;font-size:1
       </div>
       <div>
         <div class="box"><h3>💬 ÚLTIMOS PEDIDOS EN VIVO - TODOS LO VEN</h3><div id="listaPedidos"><p style="color:#888;font-size:13px">Conectando con la radio...</p></div><div id="debugFirebase" style="font-size:11px;color:#888;margin-top:10px"></div></div>
-        <div class="box" style="margin-top:16px"><h3>🎵 ÚLTIMAS CANCIONES QUE SONARON</h3><div id="historial"><p style="color:#888;font-size:13px">Conectando con Zeno...</p></div></div>
+        <div class="box" style="margin-top:16px"><h3>🎵 ÚLTIMAS CANCIONES QUE SONARON</h3><div id="historial"><p style="color:#888;font-size:13px">En vivo...</p></div></div>
       </div>
     </div>
   </section>
-
   <section id="programas"><h2>📅 Programas</h2><div class="programas"><div class="prog"><b>☀️ Mañanas con Alfa</b><p>Despierta con buena música, saludos y ánimo para tu día.</p></div><div class="prog"><b>🔥 Tarde Caliente</b><p>Los éxitos que más suenan, pedidos en vivo.</p></div><div class="prog"><b>🌙 Noche Romántica</b><p>Para dedicar y relajarte, con DJ Alfa.</p></div></div></section>
-  <section id="nosotros"><h2>ℹ️ Nosotros</h2><div class="box" style="line-height:1.6;color:#ccc">RADIO LA MIA STEREO ONLINE es una radio online desde Guayaquil, Ecuador. Transmitimos por Zeno FM para todo el mundo. Escúchanos en esta web, en nuestra app o comparte el link con tus amigos.</div></section>
+  <section id="nosotros"><h2>ℹ️ Nosotros</h2><div class="box" style="line-height:1.6;color:#ccc">RADIO LA MIA STEREO ONLINE es una radio online desde Guayaquil, Ecuador. Transmitimos para todo el mundo. Escúchanos en esta web, en nuestra app o comparte el link con tus amigos.</div></section>
 </main>
-
 <footer>RADIO LA MIA STEREO ONLINE © 2026 • HECHO EN GUAYAQUIL • DJ ALFA</footer>
-
-<div class="player-bar"><div class="progress-fixed"><div id="fill"></div></div><div class="player-inner"><img class="p-cover" src="https://radiolamiastereo.github.io/logo.webp" onerror="this.src='https://radiolamiastereo.github.io/logo.png'" alt=""><div class="p-info"><b>RADIO LA MIA STEREO ONLINE</b><span>DJ ALFA • GUAYAQUIL</span><div class="p-song" id="songMini">🎵 Conectando...</div></div><div class="p-wave"><canvas id="waveMini" width="220" height="40"></canvas></div><div class="p-controls"><button class="btn" onclick="compartir()">↗️</button><button class="btn play-main" id="playBtn">▶️</button><button class="btn" id="chatBtn">👥</button><button class="btn" id="volBtn">🔊</button></div><div class="p-actions"><a href="https://radiolamiastereo.github.io/RadioLamiaV2.apk" class="dl hide-m">📥 APP</a></div></div></div>
-
+<div class="player-bar"><div class="progress-fixed"><div id="fill"></div></div><div class="player-inner"><img class="p-cover" src="https://radiolamiastereo.github.io/logo.webp" onerror="this.src='https://radiolamiastereo.github.io/logo.png'" alt=""><div class="p-info"><b>RADIO LA MIA STEREO ONLINE</b><span>DJ ALFA • GUAYAQUIL</span><div class="p-song" id="songMini">🎵 En vivo...</div></div><div class="p-wave"><canvas id="waveMini" width="220" height="40"></canvas></div><div class="p-controls"><button class="btn" onclick="compartir()">↗️</button><button class="btn play-main" id="playBtn">▶️</button><button class="btn" id="chatBtn">👥</button><button class="btn" id="volBtn">🔊</button></div><div class="p-actions"><a href="https://radiolamiastereo.github.io/RadioLamiaV2.apk" class="dl hide-m">📥 APP</a></div></div></div>
 <div class="chat-panel" id="chatPanel"><div class="chat-head"><span style="color:#00ff88">●</span><b>CHAT EN VIVO - RADIO LA MIA STEREO ONLINE</b><button class="chat-mini-play" id="chatPlayBtn">▶️</button><button class="chat-close" id="chatClose">✕</button></div><iframe id="chatFrame" class="chat-frame" src="" title="Chat en vivo" loading="lazy" allow="clipboard-write"></iframe></div>
-<audio id="audio" preload="none" crossorigin="anonymous" src="https://stream.zeno.fm/mys646fkd2zuv"></audio>
-
+<audio id="audio" preload="auto" autoplay playsinline>
+  <source src="https://streampanel.online/8790/stream?nocache=1797184477949" type="audio/mpeg">
+</audio>
 <script>
+const STREAM_BASE = "https://streampanel.online/8790/stream";
 let a=document.getElementById('audio'),btn=document.getElementById('playBtn'),status=document.getElementById('status'),fill=document.getElementById('fill'),vol=document.getElementById('volBtn');
 let playing=false;
 let chatPanel=document.getElementById('chatPanel'), chatFrame=document.getElementById('chatFrame'), chatBtn=document.getElementById('chatBtn'), chatClose=document.getElementById('chatClose'), chatPlayBtn=document.getElementById('chatPlayBtn'), chatBtn2=document.getElementById('chatBtn2');
@@ -161,39 +153,70 @@ function abrirChat(){ chatPanel.classList.add('open'); document.body.style.overf
 function cerrarChat(){ chatPanel.classList.remove('open'); document.body.style.overflow=''; chatBtn.textContent='👥'; }
 chatBtn.onclick=()=>{ chatPanel.classList.contains('open')?cerrarChat():abrirChat(); };
 chatBtn2.onclick=abrirChat; chatClose.onclick=cerrarChat;
-
 let canvas=document.getElementById('waveCanvas'), ctx=canvas.getContext('2d');
 let canvasMini=document.getElementById('waveMini'), ctxMini=canvasMini.getContext('2d');
-let audioCtx=null, analyser=null, dataArray=null, rafId=null, t=0, amp1=3, amp2=3, amp3=3, analyserBloqueado=false;
-function dibujarEn(c, bajo, medio, agudo, H){ let W=c.canvas.width; c.clearRect(0,0,W,H); let ondas=[{color:'#00e5ff',amp:amp1,freq:0.045,fase:t,grosor:2.6},{color:'#ff00aa',amp:amp2,freq:0.06,fase:t*1.05,grosor:2.1},{color:'#00ff88',amp:amp3,freq:0.075,fase:t*1.1,grosor:1.7}]; ondas.forEach(o=>{ c.beginPath(); for(let x=0;x<=W;x+=2){ let y=H/2+Math.sin(x*o.freq+o.fase)*o.amp*(H/84); if(x===0) c.moveTo(x,y); else c.lineTo(x,y);} c.strokeStyle=o.color; c.lineWidth=o.grosor; c.lineCap='round'; c.stroke(); }); }
-function dibujarOndas(bajo,medio,agudo){ t+=0.10; amp1+=(bajo-amp1)*0.85; amp2+=(medio-amp2)*0.85; amp3+=(agudo-amp3)*0.85; dibujarEn(ctx,bajo,medio,agudo,84); dibujarEn(ctxMini,bajo,medio,agudo,40); }
+let rafId=null, t=0, amp1=3, amp2=3, amp3=3;
+function dibujarEn(c, H){ let W=c.canvas.width; c.clearRect(0,0,W,H); let ondas=[{color:'#00e5ff',amp:amp1,freq:0.045,fase:t,grosor:2.6},{color:'#ff00aa',amp:amp2,freq:0.06,fase:t*1.05,grosor:2.1},{color:'#00ff88',amp:amp3,freq:0.075,fase:t*1.1,grosor:1.7}]; ondas.forEach(o=>{ c.beginPath(); for(let x=0;x<=W;x+=2){ let y=H/2+Math.sin(x*o.freq+o.fase)*o.amp*(H/84); if(x===0) c.moveTo(x,y); else c.lineTo(x,y);} c.strokeStyle=o.color; c.lineWidth=o.grosor; c.lineCap='round'; c.stroke(); }); }
+function dibujarOndas(){ t+=0.10; amp1+=(8-amp1)*0.15+Math.random()*2; amp2+=(7-amp2)*0.15+Math.random()*2; amp3+=(6-amp3)*0.15+Math.random()*2; dibujarEn(ctx,84); dibujarEn(ctxMini,40); }
 function dibujarPlano(){ ctx.clearRect(0,0,360,84); ctx.beginPath(); ctx.moveTo(0,42); ctx.lineTo(360,42); ctx.strokeStyle='#ffffff33'; ctx.lineWidth=1.5; ctx.stroke(); ctxMini.clearRect(0,0,220,40); ctxMini.beginPath(); ctxMini.moveTo(0,20); ctxMini.lineTo(220,20); ctxMini.strokeStyle='#ffffff33'; ctxMini.lineWidth=1.5; ctxMini.stroke(); }
 dibujarPlano();
-function loopOndas(){ if(!playing) return; if(analyser && dataArray && !analyserBloqueado){ try{ analyser.getByteFrequencyData(dataArray); let bajo=Math.min(Math.pow(dataArray[2]/255,1.5)*38+1,36); let medio=Math.min(Math.pow(dataArray[10]/255,1.5)*30+1,32); let agudo=Math.min(Math.pow(dataArray[20]/255,1.5)*22+0.5,28); dibujarOndas(bajo,medio,agudo); }catch(e){ analyserBloqueado=true; dibujarOndas(4+Math.random()*10,4+Math.random()*8,3+Math.random()*6); } } else dibujarOndas(4+Math.random()*10,4+Math.random()*8,3+Math.random()*6); rafId=requestAnimationFrame(loopOndas); }
-function iniciarOndas(){ try{ if(!audioCtx){ audioCtx=new (window.AudioContext||window.webkitAudioContext)(); let s=audioCtx.createMediaElementSource(a); analyser=audioCtx.createAnalyser(); analyser.fftSize=128; analyser.smoothingTimeConstant=0.15; s.connect(analyser); analyser.connect(audioCtx.destination); dataArray=new Uint8Array(analyser.frequencyBinCount); } if(audioCtx.state==='suspended') audioCtx.resume(); if(rafId) cancelAnimationFrame(rafId); rafId=requestAnimationFrame(loopOndas); }catch(e){ analyserBloqueado=true; if(rafId) cancelAnimationFrame(rafId); rafId=requestAnimationFrame(loopOndas); } }
+function loopOndas(){ if(!playing) return; dibujarOndas(); rafId=requestAnimationFrame(loopOndas); }
+function iniciarOndas(){ if(rafId) cancelAnimationFrame(rafId); rafId=requestAnimationFrame(loopOndas); }
 function pararOndas(){ if(rafId) cancelAnimationFrame(rafId); dibujarPlano(); }
 function resetPlayUI(mensaje){ playing=false; btn.textContent='▶️'; chatPlayBtn.textContent='▶️'; status.textContent=mensaje; fill.style.width='0%'; pararOndas(); }
-async function togglePlay(){ if(!playing){ status.textContent='CONECTANDO...'; fill.style.width='25%'; try{ await a.play(); playing=true; btn.textContent='⏸️'; chatPlayBtn.textContent='⏸️'; status.textContent='● EN VIVO - SONANDO'; fill.style.width='100%'; iniciarOndas(); }catch(e){ resetPlayUI('TOCA DE NUEVO PARA SONAR'); } } else{ a.pause(); resetPlayUI('PAUSADO'); } }
+function recargarStream(){ const url = STREAM_BASE + "?nocache=" + Date.now(); a.src = url; a.load(); }
+async function togglePlay(){
+  if(!playing){
+    status.textContent='CONECTANDO...'; fill.style.width='25%';
+    try{
+      if(!a.src || a.error){ recargarStream(); }
+      a.volume = 1; a.muted = false; vol.textContent='🔊';
+      await a.play();
+      playing=true; btn.textContent='⏸️'; chatPlayBtn.textContent='⏸️'; status.textContent='● EN VIVO - SONANDO'; fill.style.width='100%'; iniciarOndas();
+    }catch(e){
+      try{ recargarStream(); await a.play(); playing=true; btn.textContent='⏸️'; chatPlayBtn.textContent='⏸️'; status.textContent='● EN VIVO - SONANDO'; fill.style.width='100%'; iniciarOndas(); }catch(e2){ resetPlayUI('TOCA DE NUEVO PARA SONAR'); }
+    }
+  } else{ a.pause(); resetPlayUI('PAUSADO'); }
+}
 btn.onclick=togglePlay; chatPlayBtn.onclick=togglePlay;
 vol.onclick=()=>{ a.muted=!a.muted; vol.textContent=a.muted?'🔇':'🔊'; };
 function compartir(){ if(navigator.share){ navigator.share({title:'RADIO LA MIA STEREO ONLINE',text:'Escucha RADIO LA MIA STEREO ONLINE en vivo',url:location.href}) } else { prompt('Copia el link:',location.href) } }
 a.addEventListener('waiting',()=>{ if(playing) status.textContent='CARGANDO BUFFER...'; });
 a.addEventListener('playing',()=>{ status.textContent='● EN VIVO - SONANDO'; fill.style.width='100%'; });
-a.addEventListener('error',()=>{ resetPlayUI('ERROR DE SEÑAL - TOCA DE NUEVO'); });
+a.addEventListener('error',()=>{ if(playing) resetPlayUI('ERROR DE SEÑAL - TOCA DE NUEVO'); });
 a.addEventListener('stalled',()=>{ if(playing) status.textContent='SEÑAL LENTA... REINTENTANDO'; });
 
-let songEl=document.getElementById('song'), songMini=document.getElementById('songMini'), lastSong='';
+// AUTOPLAY AL CARGAR LA PAGINA
+async function intentarAutoplay(){
+  try{
+    recargarStream();
+    a.volume = 1; a.muted = false;
+    await a.play();
+    playing = true;
+    btn.textContent = '⏸️'; chatPlayBtn.textContent = '⏸️';
+    status.textContent = '● EN VIVO - SONANDO';
+    fill.style.width = '100%';
+    iniciarOndas();
+  }catch(e){
+    status.textContent = 'TOCA LA PANTALLA PARA ESCUCHAR 🔊';
+    const primerToque = async () => {
+      try{ await a.play(); playing=true; btn.textContent='⏸️'; chatPlayBtn.textContent='⏸️'; status.textContent='● EN VIVO - SONANDO'; fill.style.width='100%'; iniciarOndas(); }catch(err){}
+      document.removeEventListener('pointerdown', primerToque);
+      document.removeEventListener('touchstart', primerToque);
+    };
+    document.addEventListener('pointerdown', primerToque);
+    document.addEventListener('touchstart', primerToque);
+  }
+}
+window.addEventListener('load', intentarAutoplay);
+document.addEventListener('DOMContentLoaded', intentarAutoplay);
+
+let songEl=document.getElementById('song'), songMini=document.getElementById('songMini');
 let historialEl=document.getElementById('historial');
 let historial=[];
 function horaAhora(){ return new Date().toLocaleTimeString('es-EC',{hour:'2-digit',minute:'2-digit'}); }
-function renderHistorial(){ if(!historial.length){ historialEl.innerHTML='<p style="color:#888;font-size:13px">Conectando...</p>'; return; } historialEl.innerHTML = historial.map((h,i)=>{ if(i===0) return `<div class="hist-item ahora"><b>${h.titulo} <span class="badge-ahora">SONANDO</span></b><span>${h.hora}</span></div>`; return `<div class="hist-item"><b>${h.titulo}</b><span>${h.hora}</span></div>`; }).join(''); }
-function agregarHistorial(titulo){ if(historial[0] && historial[0].titulo===titulo) return; historial.unshift({titulo, hora: horaAhora()}); historial = historial.slice(0,10); renderHistorial(); }
-function setSong(txt){ txt=(txt||'').trim(); if(!txt||txt===lastSong) return; if(txt.toLowerCase().includes('radio la mia') && txt.length<30){ songEl.textContent='🎵 RADIO LA MIA STEREO ONLINE - EN VIVO 🎵'; songEl.classList.add('corto'); songMini.textContent='🎵 RADIO LA MIA STEREO ONLINE - En Vivo'; return; } lastSong=txt; songEl.textContent='🎵 '+txt+' 🎵'; songEl.classList.toggle('corto', txt.length<28); songMini.textContent='🎵 '+txt; document.title=txt+' - RADIO LA MIA STEREO ONLINE'; agregarHistorial(txt); }
-let intentosZeno=0, zenoTimer=null;
-function conectarZeno(){ if(zenoTimer) clearTimeout(zenoTimer); let es=new EventSource('https://api.zeno.fm/mounts/metadata/subscribe/mys646fkd2zuv'); es.onmessage=(e)=>{ intentosZeno=0; try{ let data=JSON.parse(e.data); let titulo=data.streamTitle||data.title||data.song||data.now_playing||''; if(typeof titulo==='object') titulo=titulo.title||titulo.song||''; if(titulo) setSong(titulo); if(data.metadata&&data.metadata.streamTitle) setSong(data.metadata.streamTitle); }catch(err){ if(e.data&&e.data.length>2&&!e.data.includes('{')) setSong(e.data); } }; es.onerror=()=>{ es.close(); intentosZeno++; let espera=Math.min(5000*Math.pow(2,intentosZeno-1),30000); songEl.textContent='🎵 RADIO LA MIA STEREO ONLINE - EN VIVO 🎵'; zenoTimer=setTimeout(conectarZeno,espera); }; }
-conectarZeno();
-
-// ===== TU FIREBASE CORREGIDA - APPID COMPLETO =====
+function renderHistorial(){ if(!historial.length){ historialEl.innerHTML='<p style="color:#888;font-size:13px">En vivo...</p>'; return; } historialEl.innerHTML = historial.map((h,i)=>{ if(i===0) return `<div class="hist-item ahora"><b>${h.titulo} <span class="badge-ahora">SONANDO</span></b><span>${h.hora}</span></div>`; return `<div class="hist-item"><b>${h.titulo}</b><span>${h.hora}</span></div>`; }).join(''); }
+renderHistorial();
 const firebaseConfig = {
   apiKey: "AIzaSyB_2P4_qUfv9QBYPo3BReHn4v6UG0A0nqc",
   authDomain: "chatradiolamiabds.firebaseapp.com",
@@ -203,70 +226,23 @@ const firebaseConfig = {
   messagingSenderId: "749723654237",
   appId: "1:749723654237:web:1d2fa43bd2177f294795b4"
 };
-
 let debugEl = document.getElementById('debugFirebase');
-try {
-  firebase.initializeApp(firebaseConfig);
-  debugEl.textContent = 'Firebase iniciado... esperando conexión';
-} catch(e) {
-  debugEl.textContent = 'Error al iniciar Firebase: ' + e.message;
-  debugEl.style.color = '#ff5555';
-}
+try { firebase.initializeApp(firebaseConfig); debugEl.textContent = 'Firebase iniciado... esperando conexión'; } catch(e) { debugEl.textContent = 'Error al iniciar Firebase: ' + e.message; debugEl.style.color = '#ff5555'; }
 const db = firebase.database();
 const pedidosRef = db.ref('pedidos');
-
 function renderPedidos(lista){
   let box = document.getElementById('listaPedidos');
-  if(!lista || !lista.length){
-    box.innerHTML = '<p style="color:#888;font-size:13px">Aún no hay pedidos. ¡Sé el primero! 👇</p>';
-    return;
-  }
-  box.innerHTML = lista.slice(0,15).map(p=>`
-    <div class="dedica-item">
-      <b>🎵 ${p.cancion}</b>
-      <small> • de ${p.nombre} • ${p.hora}</small>
-      <p>${p.mensaje || 'Sin mensaje'}</p>
-    </div>
-  `).join('');
+  if(!lista || !lista.length){ box.innerHTML = '<p style="color:#888;font-size:13px">Aún no hay pedidos. ¡Sé el primero! 👇</p>'; return; }
+  box.innerHTML = lista.slice(0,15).map(p=>`<div class="dedica-item"><b>🎵 ${p.cancion}</b><small> • de ${p.nombre} • ${p.hora}</small><p>${p.mensaje || 'Sin mensaje'}</p></div>`).join('');
 }
-
-db.ref('.info/connected').on('value', (snap)=>{
-  if(snap.val() === true){
-    debugEl.textContent = '✅ Conectado a Firebase - Pedidos en vivo activos';
-    debugEl.style.color = '#00ff88';
-  } else {
-    debugEl.textContent = '⏳ Conectando a Firebase... Si se queda así, falta crear la Realtime Database en Firebase';
-    debugEl.style.color = '#ffaa00';
-  }
-});
-
-pedidosRef.orderByChild('timestamp').limitToLast(20).on('value', (snap)=>{
-  let datos = snap.val();
-  if(!datos){ renderPedidos([]); return; }
-  let lista = Object.values(datos).sort((a,b)=> b.timestamp - a.timestamp);
-  renderPedidos(lista);
-}, (error)=>{
-  document.getElementById('listaPedidos').innerHTML = '<p style="color:#ff5555;font-size:13px">Error Firebase: ' + error.message + '<br>1) ¿Creaste Realtime Database?<br>2) ¿Reglas en true? (.read true, .write true)<br>3) ¿Publicaste las reglas?</p>';
-});
-
+db.ref('.info/connected').on('value', (snap)=>{ if(snap.val() === true){ debugEl.textContent = '✅ Conectado a Firebase - Pedidos en vivo activos'; debugEl.style.color = '#00ff88'; } else { debugEl.textContent = '⏳ Conectando a Firebase...'; debugEl.style.color = '#ffaa00'; } });
+pedidosRef.orderByChild('timestamp').limitToLast(20).on('value', (snap)=>{ let datos = snap.val(); if(!datos){ renderPedidos([]); return; } let lista = Object.values(datos).sort((a,b)=> b.timestamp - a.timestamp); renderPedidos(lista); }, (error)=>{ document.getElementById('listaPedidos').innerHTML = '<p style="color:#ff5555;font-size:13px">Error Firebase: ' + error.message + '</p>'; });
 function enviarPedido(){
   let nombre = document.getElementById('fNombre').value.trim() || 'Anónimo';
   let cancion = document.getElementById('fCancion').value.trim();
   let mensaje = document.getElementById('fMensaje').value.trim();
   if(!cancion){ alert('Escribe qué canción quieres 🙏'); return; }
-  pedidosRef.push({
-    nombre: nombre,
-    cancion: cancion,
-    mensaje: mensaje,
-    hora: horaAhora(),
-    timestamp: Date.now()
-  }).then(()=>{
-    document.getElementById('fCancion').value = '';
-    document.getElementById('fMensaje').value = '';
-    alert('¡Pedido publicado para todos! ✅');
-  }).catch((e)=>{
-    alert('Error al enviar: ' + e.message + '\nRevisa las Reglas en Firebase - deben estar en true y publicadas');
-  });
+  pedidosRef.push({ nombre: nombre, cancion: cancion, mensaje: mensaje, hora: horaAhora(), timestamp: Date.now() }).then(()=>{ document.getElementById('fCancion').value = ''; document.getElementById('fMensaje').value = ''; alert('¡Pedido publicado para todos! ✅'); }).catch((e)=>{ alert('Error al enviar: ' + e.message); });
 }
 </script>
 </body></html>
