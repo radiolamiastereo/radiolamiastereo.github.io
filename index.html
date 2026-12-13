@@ -1,7 +1,8 @@
 <!DOCTYPE html>
 <html lang="es"><head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5,viewport-fit=cover,user-scalable=yes">
+<meta name="theme-color" content="#02030a">
 <title>RADIO LA MIA STEREO ONLINE - En Vivo | Guayaquil</title>
 <meta name="description" content="RADIO LA MIA STEREO ONLINE - En vivo desde Guayaquil, Ecuador. DJ Alfa.">
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
@@ -9,81 +10,83 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 :root{--c1:#00e5ff;--c2:#ff00aa}
-html{scroll-behavior:smooth}
-body{background:radial-gradient(800px 400px at 15% 0%, #00e5ff44 0%, transparent 60%),radial-gradient(800px 400px at 90% 100%, #ff00aa33 0%, transparent 60%),linear-gradient(180deg,#00e5ff 0%, #004466 18%, #02030a 55%, #000 100%);font-family:system-ui,-apple-system,Arial;color:#fff;min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
-header{width:100%;max-width:1200px;margin:0 auto;padding:16px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px;position:sticky;top:0;z-index:50;background:rgba(2,3,10,.75);backdrop-filter:blur(12px);border-bottom:1px solid #ffffff22}
-.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:#fff}
-.logo img{width:48px;height:48px;border-radius:12px;object-fit:cover;border:1px solid #ffffff33}
-.logo b{font-size:16px;line-height:1.1;text-transform:uppercase}
-.logo span{font-size:11px;color:var(--c1);letter-spacing:2px;font-weight:800}
-nav{display:flex;gap:18px}
-nav a{color:#ddd;text-decoration:none;font-size:14px;font-weight:600}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{background:radial-gradient(800px 400px at 15% 0%, #00e5ff44 0%, transparent 60%),radial-gradient(800px 400px at 90% 100%, #ff00aa33 0%, transparent 60%),linear-gradient(180deg,#00e5ff 0%, #004466 18%, #02030a 55%, #000 100%);font-family:system-ui,-apple-system,Roboto,Arial,sans-serif;color:#fff;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;overflow-x:hidden;width:100%}
+img,canvas,iframe,video{max-width:100%}
+header{width:100%;max-width:1200px;margin:0 auto;padding:14px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;position:sticky;top:0;z-index:50;background:rgba(2,3,10,.82);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid #ffffff22;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:#fff;min-width:0;flex:1}
+.logo img{width:44px;height:44px;border-radius:12px;object-fit:cover;border:1px solid #ffffff33;flex-shrink:0}
+.logo div{display:flex;flex-direction:column;gap:6px}
+.logo b{font-size:clamp(13px,3.8vw,16px);line-height:1.2;text-transform:uppercase;white-space:nowrap}
+.logo span{font-size:clamp(9px,2.5vw,11px);color:var(--c1);letter-spacing:1.5px;font-weight:800;white-space:nowrap;display:block;margin-top:4px;padding-top:5px;border-top:1px solid #ffffff22}
+nav{display:flex;gap:16px;flex-wrap:wrap}
+nav a{color:#ddd;text-decoration:none;font-size:14px;font-weight:600;padding:6px 2px}
 nav a:hover{color:#fff}
-.live-pill{display:flex;align-items:center;gap:7px;background:#ff003322;border:1px solid #ff0033;color:#ff5577;padding:7px 12px;border-radius:99px;font-size:11px;letter-spacing:1.5px;font-weight:800}
-.dot{width:8px;height:8px;background:#ff2d55;border-radius:50%;animation:pulse 1.6s infinite}
+.live-pill{display:flex;align-items:center;gap:7px;background:#ff003322;border:1px solid #ff0033;color:#ff5577;padding:7px 11px;border-radius:99px;font-size:11px;letter-spacing:1.2px;font-weight:800;white-space:nowrap;flex-shrink:0}
+.dot{width:8px;height:8px;background:#ff2d55;border-radius:50%;animation:pulse 1.6s infinite;flex-shrink:0}
 @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.8)}}
-main{width:100%;max-width:1200px;margin:0 auto;padding:24px 20px 140px;flex:1}
-.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:stretch}
-.hero-card{background:linear-gradient(180deg,#12142e,#0a0c22);border:1px solid #ffffff22;border-radius:24px;overflow:hidden;position:relative;min-height:420px;display:flex;flex-direction:column;justify-content:flex-end}
+main{width:100%;max-width:1200px;margin:0 auto;padding:16px 14px 150px;flex:1}
+.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:16px;align-items:stretch}
+.hero-card{background:linear-gradient(180deg,#12142e,#0a0c22);border:1px solid #ffffff22;border-radius:20px;overflow:hidden;position:relative;min-height:380px;display:flex;flex-direction:column;justify-content:flex-end}
 .hero-card img.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .hero-card::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 35%,rgba(2,3,10,.9) 75%,#0a0c22 100%)}
-.hero-info{position:relative;z-index:2;padding:24px}
-.hero-info h1{font-size:clamp(28px,5vw,50px);line-height:.95;text-transform:uppercase}
-.hero-info p{color:var(--c1);font-weight:800;letter-spacing:3px;margin-top:8px}
-.hero-info .desc{color:#ccc;font-size:15px;margin-top:10px;max-width:480px;line-height:1.5}
-.side{display:flex;flex-direction:column;gap:16px}
-.box{background:#0a0c22cc;border:1px solid #ffffff22;border-radius:20px;padding:18px}
-.box h3{font-size:13px;letter-spacing:2px;color:#aaa;margin-bottom:10px}
+.hero-info{position:relative;z-index:2;padding:18px}
+.hero-info h1{font-size:clamp(26px,8vw,50px);line-height:1.05;text-transform:uppercase;word-break:break-word}
+.hero-info p{color:var(--c1);font-weight:800;letter-spacing:2px;margin-top:12px;font-size:clamp(11px,3vw,14px);padding-top:8px}
+.hero-info .desc{color:#ccc;font-size:clamp(13px,3.5vw,15px);margin-top:12px;max-width:480px;line-height:1.5}
+.side{display:flex;flex-direction:column;gap:14px;min-width:0}
+.box{background:#0a0c22cc;border:1px solid #ffffff22;border-radius:18px;padding:16px;min-width:0}
+.box h3{font-size:12px;letter-spacing:1.5px;color:#aaa;margin-bottom:10px}
 .marquee{overflow:hidden;white-space:nowrap;height:26px;display:flex;align-items:center}
-.marquee span{display:inline-block;font-weight:800;font-size:16px;animation:vaiven 7s ease-in-out infinite alternate;will-change:transform}
-@keyframes vaiven{0%{transform:translateX(10%)}15%{transform:translateX(10%)}85%{transform:translateX(-10%)}100%{transform:translateX(-10%)}}
+.marquee span{display:inline-block;font-weight:800;font-size:clamp(14px,4vw,16px);animation:vaiven 7s ease-in-out infinite alternate;will-change:transform}
+@keyframes vaiven{0%{transform:translateX(5%)}15%{transform:translateX(5%)}85%{transform:translateX(-5%)}100%{transform:translateX(-5%)}}
 .marquee span.corto{animation:none}
-.wave-box{height:84px}
+.wave-box{height:72px}
 .wave-box canvas{width:100%;height:100%;display:block}
-.grid-3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-top:24px}
-.card-mini{background:#ffffff0d;border:1px solid #ffffff1a;border-radius:18px;padding:18px;text-align:center}
-.card-mini b{font-size:18px;display:block}
+.grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:20px}
+.card-mini{background:#ffffff0d;border:1px solid #ffffff1a;border-radius:16px;padding:14px;text-align:center;min-width:0}
+.card-mini b{font-size:clamp(15px,4.5vw,18px);display:block;word-break:break-word}
 .card-mini span{font-size:12px;color:#aaa}
-section{margin-top:32px}
-section h2{font-size:22px;margin-bottom:12px}
-.programas{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.prog{background:#12142e;border:1px solid #ffffff22;border-radius:16px;padding:16px}
-.prog b{color:var(--c1)}
+section{margin-top:28px}
+section h2{font-size:clamp(19px,5.5vw,22px);margin-bottom:12px}
+.programas{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.prog{background:#12142e;border:1px solid #ffffff22;border-radius:16px;padding:15px}
+.prog b{color:var(--c1);font-size:15px}
 .prog p{font-size:13px;color:#bbb;margin-top:6px;line-height:1.5}
-.dos-col{display:grid;grid-template-columns:1fr 1fr;gap:20px;align-items:start}
+.dos-col{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
 .form label{font-size:12px;color:#aaa;letter-spacing:1px;display:block;margin:12px 0 5px}
-.form input,.form textarea{width:100%;padding:13px;border-radius:12px;border:1px solid #ffffff22;background:#ffffff0d;color:#fff;font-size:14px;outline:none}
+.form input,.form textarea{width:100%;padding:13px;border-radius:12px;border:1px solid #ffffff22;background:#ffffff0d;color:#fff;font-size:16px;outline:none}
 .form input:focus,.form textarea:focus{border-color:var(--c1)}
 .form textarea{resize:vertical;min-height:70px}
-.btn-enviar{width:100%;margin-top:14px;padding:14px;border:none;border-radius:12px;background:linear-gradient(135deg,#00e5ff,#ff00aa);color:#fff;font-weight:800;font-size:15px;cursor:pointer}
+.btn-enviar{width:100%;margin-top:14px;padding:14px;border:none;border-radius:12px;background:linear-gradient(135deg,#00e5ff,#ff00aa);color:#fff;font-weight:800;font-size:15px;cursor:pointer;min-height:48px}
 .btn-enviar:active{transform:scale(.98)}
-.dedica-item{background:#ffffff0d;border:1px solid #ffffff1a;border-radius:14px;padding:12px;margin-top:10px}
+.dedica-item{background:#ffffff0d;border:1px solid #ffffff1a;border-radius:14px;padding:12px;margin-top:10px;word-break:break-word}
 .dedica-item b{color:var(--c1);font-size:14px}
-.dedica-item p{font-size:13px;color:#ddd;margin-top:4px;line-height:1.4}
+.dedica-item p{font-size:13px;color:#ddd;margin-top:4px;line-height:1.4;word-break:break-word}
 .dedica-item small{font-size:11px;color:#888}
-.hist-item{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid #ffffff14;font-size:14px}
+.hist-item{display:flex;justify-content:space-between;gap:10px;padding:11px 0;border-bottom:1px solid #ffffff14;font-size:14px;flex-wrap:wrap}
 .hist-item:last-child{border-bottom:none}
-.hist-item b{font-weight:600}
+.hist-item b{font-weight:600;min-width:0;word-break:break-word}
 .hist-item span{color:#888;font-size:12px;white-space:nowrap}
 .hist-item.ahora b{color:var(--c1)}
 .hist-item.ahora span{color:#00ff88}
-.badge-ahora{background:#00ff88;color:#04120a;font-size:10px;padding:3px 7px;border-radius:99px;font-weight:800;margin-left:6px}
-footer{max-width:1200px;margin:0 auto;padding:20px;text-align:center;font-size:12px;color:#777;width:100%}
-.player-bar{position:fixed;left:0;right:0;bottom:0;z-index:100;background:rgba(10,12,34,.92);backdrop-filter:blur(14px);border-top:1px solid #ffffff33;padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
-.player-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:16px}
-.p-cover{width:56px;height:56px;border-radius:12px;object-fit:cover;flex-shrink:0;border:1px solid #ffffff33}
+.badge-ahora{background:#00ff88;color:#04120a;font-size:10px;padding:3px 7px;border-radius:99px;font-weight:800;margin-left:6px;white-space:nowrap}
+footer{max-width:1200px;margin:0 auto;padding:20px 14px;text-align:center;font-size:12px;color:#777;width:100%}
+.player-bar{position:fixed;left:0;right:0;bottom:0;z-index:100;background:rgba(10,12,34,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid #ffffff33;padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+.player-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;gap:12px}
+.p-cover{width:52px;height:52px;border-radius:12px;object-fit:cover;flex-shrink:0;border:1px solid #ffffff33}
 .p-info{flex:1;min-width:0}
-.p-info b{font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
-.p-info span{font-size:12px;color:var(--c1);font-weight:700;letter-spacing:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.p-info b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.p-info span{font-size:11px;color:var(--c1);font-weight:700;letter-spacing:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
 .p-song{font-size:12px;color:#ddd;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.p-wave{width:140px;height:40px;flex-shrink:0}
+.p-wave{width:130px;height:38px;flex-shrink:0}
 .p-wave canvas{width:100%;height:100%}
-.p-controls{display:flex;align-items:center;gap:10px;flex-shrink:0}
-.btn{width:44px;height:44px;border-radius:50%;border:1px solid #ffffff33;background:#ffffff10;color:#fff;font-size:18px;cursor:pointer;display:grid;place-items:center}
+.p-controls{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.btn{width:44px;height:44px;border-radius:50%;border:1px solid #ffffff33;background:#ffffff10;color:#fff;font-size:18px;cursor:pointer;display:grid;place-items:center;flex-shrink:0}
 .btn:active{transform:scale(.92)}
-.play-main{width:60px;height:60px;font-size:24px;background:linear-gradient(135deg,#00e5ff,#ff00aa);border:none}
+.play-main{width:56px;height:56px;font-size:22px;background:linear-gradient(135deg,#00e5ff,#ff00aa);border:none}
 .p-actions{display:flex;gap:8px;flex-shrink:0}
-.p-actions a{padding:10px 14px;border-radius:99px;border:1px solid #ffffff22;background:#ffffff0d;color:#fff;font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap}
+.p-actions a{padding:10px 13px;border-radius:99px;border:1px solid #ffffff22;background:#ffffff0d;color:#fff;font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap;display:grid;place-items:center;min-height:40px}
 .p-actions .dl{background:#00ff88;color:#04120a;border:none}
 .progress-fixed{position:absolute;top:0;left:0;right:0;height:3px;background:#ffffff1a}
 #fill{height:100%;width:0%;background:linear-gradient(90deg,var(--c1),var(--c2));transition:width .4s}
@@ -91,13 +94,73 @@ footer{max-width:1200px;margin:0 auto;padding:20px;text-align:center;font-size:1
 .chat-panel.open{transform:translateY(0);visibility:visible;transition:transform .45s,visibility 0s}
 .chat-head{padding:12px;padding-top:max(12px,env(safe-area-inset-top));display:flex;align-items:center;gap:10px;background:linear-gradient(90deg,#00e5ff33,#ff00aa22);border-bottom:1px solid #ffffff22}
 .chat-head b{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}
-.chat-head button{width:40px;height:40px;border-radius:50%;border:none;cursor:pointer;display:grid;place-items:center;font-size:16px}
+.chat-head button{width:44px;height:44px;border-radius:50%;border:none;cursor:pointer;display:grid;place-items:center;font-size:16px;flex-shrink:0}
 .chat-mini-play{background:linear-gradient(135deg,#00e5ff,#ff00aa);color:#fff}
 .chat-close{background:#ffffff1a;color:#fff}
 .chat-frame{flex:1;width:100%;border:none;background:#fff;min-height:0}
-@media(max-width:900px){.hero{grid-template-columns:1fr}.hero-card{min-height:340px}.programas,.grid-3{grid-template-columns:1fr 1fr}.dos-col{grid-template-columns:1fr}.p-wave{display:none}nav{display:none}}
-@media(max-width:600px){header{padding:12px 14px}main{padding:16px 14px 150px}.programas,.grid-3{grid-template-columns:1fr}.p-cover{width:48px;height:48px}.p-info span,.p-song{display:none}.p-info b{font-size:12px}.p-actions .hide-m{display:none}.p-controls{gap:6px}.btn{width:40px;height:40px;font-size:16px}.play-main{width:52px;height:52px;font-size:20px}}
-@media(min-width:1200px){.hero-card{min-height:480px}.player-inner{gap:22px}.p-wave{width:220px}}
+@media(max-width:900px){
+  .hero{grid-template-columns:1fr}
+  .hero-card{min-height:320px}
+  .dos-col{grid-template-columns:1fr}
+  .p-wave{display:none}
+  nav{display:none}
+  .logo{flex:1}
+}
+@media(max-width:600px){
+  header{padding:10px 12px;gap:8px}
+  main{padding:14px 12px 150px}
+  .hero-card{min-height:280px;border-radius:16px}
+  .hero-info{padding:14px}
+  .grid-3{grid-template-columns:repeat(3,1fr);gap:8px}
+  .card-mini{padding:10px 6px}
+  .card-mini b{font-size:14px}
+  .card-mini span{font-size:11px}
+  .p-cover{width:48px;height:48px}
+  .p-info span,.p-song{display:none}
+  .p-info b{font-size:12px}
+  .p-actions .hide-m{display:none}
+  .p-controls{gap:6px}
+  .btn{width:42px;height:42px;font-size:16px}
+  .play-main{width:54px;height:54px;font-size:20px}
+  .programas{grid-template-columns:1fr}
+  .dos-col{grid-template-columns:1fr}
+}
+@media(max-width:400px){
+  header{padding:8px 10px}
+  .logo img{width:38px;height:38px}
+  .logo b{font-size:12px}
+  .logo span{font-size:9px;letter-spacing:1px}
+  .live-pill{padding:6px 8px;font-size:10px}
+  main{padding:12px 10px 145px}
+  .hero-card{min-height:240px}
+  .grid-3{grid-template-columns:1fr 1fr 1fr;gap:6px}
+  .card-mini{padding:8px 4px}
+  .card-mini b{font-size:13px}
+  .box{padding:12px}
+  .player-inner{gap:8px}
+  .p-cover{width:44px;height:44px}
+  .p-actions{display:none}
+  .btn{width:40px;height:40px}
+  .play-main{width:52px;height:52px}
+}
+@media(max-width:340px){
+  .logo b{font-size:11px}
+  .live-pill{font-size:9px;padding:5px 7px}
+  .grid-3{grid-template-columns:1fr}
+  .hero-card{min-height:220px}
+  .p-info b{font-size:11px}
+  .p-controls{gap:4px}
+}
+@media(min-width:1200px){
+  .hero-card{min-height:480px}
+  .player-inner{gap:22px}
+  .p-wave{width:220px}
+}
+@media(max-height:500px) and (orientation:landscape){
+  .hero-card{min-height:220px}
+  main{padding-bottom:110px}
+  .player-bar{padding:6px 10px calc(6px + env(safe-area-inset-bottom))}
+}
 </style></head>
 <body>
 <header>
@@ -110,7 +173,7 @@ footer{max-width:1200px;margin:0 auto;padding:20px;text-align:center;font-size:1
     <div class="hero-card"><img class="bg" id="heroCover" src="https://radiolamiastereo.github.io/logo.webp" onerror="this.src='https://radiolamiastereo.github.io/logo.png'" alt="RADIO LA MIA STEREO ONLINE"><div class="hero-info"><h1>RADIO LA MIA<br>STEREO ONLINE</h1><p>DJ ALFA • EN VIVO</p><div class="desc">La radio que te acompaña en Guayaquil. Música, saludos y buena vibra todo el día. Dale play abajo y únete al chat en vivo.</div></div></div>
     <div class="side">
       <div class="box"><h3>🎵 SONANDO AHORA</h3><div class="marquee"><span id="song">🎵 RADIO LA MIA STEREO ONLINE - EN VIVO 🎵</span></div><div style="font-size:12px;color:#aaa;margin-top:4px"><span id="artistLine">Conectando...</span> • <span id="listenersLine">👥 0 oyentes</span></div><div class="wave-box"><canvas id="waveCanvas" width="360" height="84"></canvas></div><div style="display:flex;justify-content:space-between;font-size:11px;color:#888;margin-top:8px"><span id="status">CONECTANDO...</span><span>EN VIVO • MP3 192KBPS</span></div></div>
-      <div class="box"><h3>📲 ACCIONES RÁPIDAS</h3><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><button onclick="compartir()" style="padding:12px;border-radius:12px;border:1px solid #ffffff22;background:#ffffff0d;color:#fff;font-weight:700;cursor:pointer">📲 Compartir</button><button id="chatBtn2" style="padding:12px;border-radius:12px;border:1px solid #ffffff22;background:#ffffff0d;color:#fff;font-weight:700;cursor:pointer">💬 Chat en vivo</button></div><a href="https://radiolamiastereo.github.io/RadioLamiaV2.apk" style="display:block;text-align:center;margin-top:10px;padding:12px;border-radius:12px;background:#00ff88;color:#04120a;font-weight:800;text-decoration:none">📥 DESCARGAR APP</a></div>
+      <div class="box"><h3>📲 ACCIONES RÁPIDAS</h3><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><button onclick="compartir()" style="padding:12px;border-radius:12px;border:1px solid #ffffff22;background:#ffffff0d;color:#fff;font-weight:700;cursor:pointer;min-height:48px">📲 Compartir</button><button id="chatBtn2" style="padding:12px;border-radius:12px;border:1px solid #ffffff22;background:#ffffff0d;color:#fff;font-weight:700;cursor:pointer;min-height:48px">💬 Chat en vivo</button></div><a href="https://radiolamiastereo.github.io/RadioLamiaV2.apk" style="display:block;text-align:center;margin-top:10px;padding:12px;border-radius:12px;background:#00ff88;color:#04120a;font-weight:800;text-decoration:none">📥 DESCARGAR APP</a></div>
     </div>
   </div>
   <div class="grid-3"><div class="card-mini"><b>🎧 24/7</b><span>Música sin parar</span></div><div class="card-mini"><b>📻 Guayaquil • EC</b><span>Hecho en Ecuador</span></div><div class="card-mini"><b id="listenersCard">👥 0</b><span>Oyentes en vivo</span></div></div>
@@ -120,7 +183,7 @@ footer{max-width:1200px;margin:0 auto;padding:20px;text-align:center;font-size:1
       <div class="box form">
         <h3>✍️ DEJA TU PEDIDO</h3>
         <label>Tu nombre</label>
-        <input id="fNombre" type="text" placeholder="Ej: Kevin de Guayaquil" maxlength="30">
+        <input id="fNombre" type="text" placeholder="Ej: Kevin de Guayaquil" maxlength="30" autocomplete="name">
         <label>¿Qué canción quieres?</label>
         <input id="fCancion" type="text" placeholder="Ej: Karol G - Provenza" maxlength="60">
         <label>Para quién / Mensaje</label>
@@ -140,11 +203,9 @@ footer{max-width:1200px;margin:0 auto;padding:20px;text-align:center;font-size:1
 <footer>RADIO LA MIA STEREO ONLINE © 2026 • HECHO EN GUAYAQUIL • DJ ALFA</footer>
 <div class="player-bar"><div class="progress-fixed"><div id="fill"></div></div><div class="player-inner"><img class="p-cover" id="pCover" src="https://radiolamiastereo.github.io/logo.webp" onerror="this.src='https://radiolamiastereo.github.io/logo.png'" alt=""><div class="p-info"><b>RADIO LA MIA STEREO ONLINE</b><span>DJ ALFA • GUAYAQUIL</span><div class="p-song" id="songMini">🎵 En vivo...</div></div><div class="p-wave"><canvas id="waveMini" width="220" height="40"></canvas></div><div class="p-controls"><button class="btn" onclick="compartir()">↗️</button><button class="btn play-main" id="playBtn">▶️</button><button class="btn" id="chatBtn">👥</button><button class="btn" id="volBtn">🔊</button></div><div class="p-actions"><a href="https://radiolamiastereo.github.io/RadioLamiaV2.apk" class="dl hide-m">📥 APP</a></div></div></div>
 <div class="chat-panel" id="chatPanel"><div class="chat-head"><span style="color:#00ff88">●</span><b>CHAT EN VIVO - RADIO LA MIA STEREO ONLINE</b><button class="chat-mini-play" id="chatPlayBtn">▶️</button><button class="chat-close" id="chatClose">✕</button></div><iframe id="chatFrame" class="chat-frame" src="" title="Chat en vivo" loading="lazy" allow="clipboard-write"></iframe></div>
-
 <audio id="audio" preload="auto" autoplay playsinline>
   <source src="https://streampanel.online/8790/stream?nocache=1797184477949" type="audio/mpeg">
 </audio>
-
 <script>
 const STREAM_BASE = "https://streampanel.online/8790/stream";
 const METADATA_URL = "https://streampanel.online/api/metadata/la-mia-stereo-online-c4a9d3";
@@ -211,8 +272,6 @@ async function intentarAutoplay(){
 }
 window.addEventListener('load', intentarAutoplay);
 document.addEventListener('DOMContentLoaded', intentarAutoplay);
-
-// ===== NOMBRE DE LA CANCION - API OFICIAL STREAMPANEL =====
 let songEl=document.getElementById('song'), songMini=document.getElementById('songMini');
 let artistLine=document.getElementById('artistLine'), listenersLine=document.getElementById('listenersLine'), listenersCard=document.getElementById('listenersCard');
 let pCover=document.getElementById('pCover'), heroCover=document.getElementById('heroCover');
@@ -230,7 +289,6 @@ function renderHistorial(){
 function setSongCompleto(artista, titulo, coverUrl, oyentes){
   let textoCompleto = artista ? (artista + ' - ' + titulo) : titulo;
   if(!textoCompleto || textoCompleto===lastSong){
-    // Igual actualiza oyentes y carátula aunque no cambie la canción
     if(oyentes!=null){ listenersLine.textContent='👥 '+oyentes+' oyentes'; listenersCard.textContent='👥 '+oyentes; }
     return;
   }
@@ -242,7 +300,6 @@ function setSongCompleto(artista, titulo, coverUrl, oyentes){
   if(artistLine) artistLine.textContent = artista || titulo;
   if(oyentes!=null){ listenersLine.textContent='👥 '+oyentes+' oyentes'; listenersCard.textContent='👥 '+oyentes; }
   if(coverUrl){
-    // La carátula viene como "/img/..." hay que ponerle el dominio
     let urlFinal = coverUrl.startsWith('http') ? coverUrl : 'https://streampanel.online' + coverUrl;
     pCover.src = urlFinal;
     heroCover.src = urlFinal;
@@ -256,7 +313,6 @@ async function actualizarCancion(){
     let res = await fetch(METADATA_URL + '?_t=' + Date.now());
     if(!res.ok) return;
     let data = await res.json();
-    // console.log('METADATA:', data);
     if(!data.success && !data.title && !data.titulo) return;
     let titulo = data.title || data.titulo || '';
     let artista = data.artist || data.artista || '';
@@ -269,8 +325,6 @@ async function actualizarCancion(){
 actualizarCancion();
 setInterval(actualizarCancion, 5000);
 renderHistorial();
-
-// ===== FIREBASE PEDIDOS =====
 const firebaseConfig = {
   apiKey: "AIzaSyB_2P4_qUfv9QBYPo3BReHn4v6UG0A0nqc",
   authDomain: "chatradiolamiabds.firebaseapp.com",
