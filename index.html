@@ -140,11 +140,14 @@ footer{max-width:1200px;margin:0 auto;padding:20px;text-align:center;font-size:1
 <footer>RADIO LA MIA STEREO ONLINE © 2026 • HECHO EN GUAYAQUIL • DJ ALFA</footer>
 <div class="player-bar"><div class="progress-fixed"><div id="fill"></div></div><div class="player-inner"><img class="p-cover" src="https://radiolamiastereo.github.io/logo.webp" onerror="this.src='https://radiolamiastereo.github.io/logo.png'" alt=""><div class="p-info"><b>RADIO LA MIA STEREO ONLINE</b><span>DJ ALFA • GUAYAQUIL</span><div class="p-song" id="songMini">🎵 En vivo...</div></div><div class="p-wave"><canvas id="waveMini" width="220" height="40"></canvas></div><div class="p-controls"><button class="btn" onclick="compartir()">↗️</button><button class="btn play-main" id="playBtn">▶️</button><button class="btn" id="chatBtn">👥</button><button class="btn" id="volBtn">🔊</button></div><div class="p-actions"><a href="https://radiolamiastereo.github.io/RadioLamiaV2.apk" class="dl hide-m">📥 APP</a></div></div></div>
 <div class="chat-panel" id="chatPanel"><div class="chat-head"><span style="color:#00ff88">●</span><b>CHAT EN VIVO - RADIO LA MIA STEREO ONLINE</b><button class="chat-mini-play" id="chatPlayBtn">▶️</button><button class="chat-close" id="chatClose">✕</button></div><iframe id="chatFrame" class="chat-frame" src="" title="Chat en vivo" loading="lazy" allow="clipboard-write"></iframe></div>
+
 <audio id="audio" preload="auto" autoplay playsinline>
   <source src="https://streampanel.online/8790/stream?nocache=1797184477949" type="audio/mpeg">
 </audio>
+
 <script>
 const STREAM_BASE = "https://streampanel.online/8790/stream";
+const STREAM_ID = "8790";
 let a=document.getElementById('audio'),btn=document.getElementById('playBtn'),status=document.getElementById('status'),fill=document.getElementById('fill'),vol=document.getElementById('volBtn');
 let playing=false;
 let chatPanel=document.getElementById('chatPanel'), chatFrame=document.getElementById('chatFrame'), chatBtn=document.getElementById('chatBtn'), chatClose=document.getElementById('chatClose'), chatPlayBtn=document.getElementById('chatPlayBtn'), chatBtn2=document.getElementById('chatBtn2');
@@ -153,6 +156,7 @@ function abrirChat(){ chatPanel.classList.add('open'); document.body.style.overf
 function cerrarChat(){ chatPanel.classList.remove('open'); document.body.style.overflow=''; chatBtn.textContent='👥'; }
 chatBtn.onclick=()=>{ chatPanel.classList.contains('open')?cerrarChat():abrirChat(); };
 chatBtn2.onclick=abrirChat; chatClose.onclick=cerrarChat;
+
 let canvas=document.getElementById('waveCanvas'), ctx=canvas.getContext('2d');
 let canvasMini=document.getElementById('waveMini'), ctxMini=canvasMini.getContext('2d');
 let rafId=null, t=0, amp1=3, amp2=3, amp3=3;
@@ -186,7 +190,7 @@ a.addEventListener('playing',()=>{ status.textContent='● EN VIVO - SONANDO'; f
 a.addEventListener('error',()=>{ if(playing) resetPlayUI('ERROR DE SEÑAL - TOCA DE NUEVO'); });
 a.addEventListener('stalled',()=>{ if(playing) status.textContent='SEÑAL LENTA... REINTENTANDO'; });
 
-// AUTOPLAY AL CARGAR LA PAGINA
+// AUTOPLAY AL CARGAR
 async function intentarAutoplay(){
   try{
     recargarStream();
@@ -211,12 +215,89 @@ async function intentarAutoplay(){
 window.addEventListener('load', intentarAutoplay);
 document.addEventListener('DOMContentLoaded', intentarAutoplay);
 
+// ===== NOMBRE DE LA CANCION SONANDO - STREAMPANEL =====
 let songEl=document.getElementById('song'), songMini=document.getElementById('songMini');
 let historialEl=document.getElementById('historial');
 let historial=[];
+let lastSong='';
 function horaAhora(){ return new Date().toLocaleTimeString('es-EC',{hour:'2-digit',minute:'2-digit'}); }
-function renderHistorial(){ if(!historial.length){ historialEl.innerHTML='<p style="color:#888;font-size:13px">En vivo...</p>'; return; } historialEl.innerHTML = historial.map((h,i)=>{ if(i===0) return `<div class="hist-item ahora"><b>${h.titulo} <span class="badge-ahora">SONANDO</span></b><span>${h.hora}</span></div>`; return `<div class="hist-item"><b>${h.titulo}</b><span>${h.hora}</span></div>`; }).join(''); }
+function renderHistorial(){
+  if(!historial.length){ historialEl.innerHTML='<p style="color:#888;font-size:13px">En vivo...</p>'; return; }
+  historialEl.innerHTML = historial.map((h,i)=>{
+    if(i===0) return `<div class="hist-item ahora"><b>${h.titulo} <span class="badge-ahora">SONANDO</span></b><span>${h.hora}</span></div>`;
+    return `<div class="hist-item"><b>${h.titulo}</b><span>${h.hora}</span></div>`;
+  }).join('');
+}
+function setSong(txt){
+  txt=(txt||'').trim();
+  if(!txt || txt===lastSong) return;
+  if(txt.toLowerCase().includes('radio la mia') && txt.length<30){
+    songEl.textContent='🎵 RADIO LA MIA STEREO ONLINE - EN VIVO 🎵';
+    songMini.textContent='🎵 RADIO LA MIA STEREO ONLINE - En Vivo';
+    return;
+  }
+  lastSong=txt;
+  songEl.textContent='🎵 '+txt+' 🎵';
+  songEl.classList.toggle('corto', txt.length<28);
+  songMini.textContent='🎵 '+txt;
+  document.title=txt+' - RADIO LA MIA STEREO ONLINE';
+  if(!historial[0] || historial[0].titulo!==txt){
+    historial.unshift({titulo:txt, hora: horaAhora()});
+    historial = historial.slice(0,10);
+    renderHistorial();
+  }
+}
+const URLS_METADATA = [
+  `https://streampanel.online/${STREAM_ID}/status-json.xsl`,
+  `https://streampanel.online/${STREAM_ID}/currentsong`,
+  `https://streampanel.online/${STREAM_ID}/stats`,
+  `https://streampanel.online/${STREAM_ID}/7.html`,
+  `https://api.allorigins.win/raw?url=${encodeURIComponent(`https://streampanel.online/${STREAM_ID}/status-json.xsl`)}`,
+  `https://api.allorigins.win/raw?url=${encodeURIComponent(`https://streampanel.online/${STREAM_ID}/currentsong`)}`
+];
+async function probarURL(url){
+  try{
+    let res = await fetch(url + (url.includes('?') ? '&' : '?') + '_t=' + Date.now());
+    if(!res.ok) return null;
+    let texto = await res.text();
+    if(!texto) return null;
+    if(texto.trim().startsWith('{')){
+      try{
+        let data = JSON.parse(texto);
+        let src = data.icestats?.source;
+        if(Array.isArray(src)) src = src.find(s=> (s.listenurl||'').includes(STREAM_ID)) || src[0];
+        let titulo = src?.yp_currently_playing || src?.title || '';
+        if(src?.artist && src?.title && !titulo.includes('-')) titulo = src.artist + ' - ' + src.title;
+        if(titulo) return titulo;
+      }catch(e){}
+    }
+    if(texto.includes('<icestats') || texto.includes('<SHOUTCAST')){
+      let m = texto.match(/<title>(.*?)<\/title>/i) || texto.match(/yp_currently_playing[^>]*>(.*?)</i);
+      if(m) return m[1];
+    }
+    if(texto.includes('<BODY>')){
+      let limpio = texto.replace(/<[^>]*>/g, '').trim();
+      let partes = limpio.split(',');
+      let posible = partes[partes.length-1]?.trim();
+      if(posible && posible.length>2 && posible.length<120) return posible;
+    } else {
+      let t = texto.replace(/<[^>]*>/g, '').trim();
+      if(t.length>2 && t.length<150 && !t.includes('<!DOCTYPE')) return t;
+    }
+    return null;
+  }catch(e){ return null; }
+}
+async function actualizarCancion(){
+  for(let url of URLS_METADATA){
+    let titulo = await probarURL(url);
+    if(titulo){ setSong(titulo); return; }
+  }
+}
+actualizarCancion();
+setInterval(actualizarCancion, 10000);
 renderHistorial();
+
+// ===== FIREBASE PEDIDOS =====
 const firebaseConfig = {
   apiKey: "AIzaSyB_2P4_qUfv9QBYPo3BReHn4v6UG0A0nqc",
   authDomain: "chatradiolamiabds.firebaseapp.com",
