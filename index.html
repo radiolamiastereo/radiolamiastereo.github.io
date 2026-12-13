@@ -107,13 +107,13 @@ footer{max-width:1200px;margin:0 auto;padding:20px;text-align:center;font-size:1
 </header>
 <main id="inicio">
   <div class="hero">
-    <div class="hero-card"><img class="bg" src="https://radiolamiastereo.github.io/logo.webp" onerror="this.src='https://radiolamiastereo.github.io/logo.png'" alt="RADIO LA MIA STEREO ONLINE"><div class="hero-info"><h1>RADIO LA MIA<br>STEREO ONLINE</h1><p>DJ ALFA • EN VIVO</p><div class="desc">La radio que te acompaña en Guayaquil. Música, saludos y buena vibra todo el día. Dale play abajo y únete al chat en vivo.</div></div></div>
+    <div class="hero-card"><img class="bg" id="heroCover" src="https://radiolamiastereo.github.io/logo.webp" onerror="this.src='https://radiolamiastereo.github.io/logo.png'" alt="RADIO LA MIA STEREO ONLINE"><div class="hero-info"><h1>RADIO LA MIA<br>STEREO ONLINE</h1><p>DJ ALFA • EN VIVO</p><div class="desc">La radio que te acompaña en Guayaquil. Música, saludos y buena vibra todo el día. Dale play abajo y únete al chat en vivo.</div></div></div>
     <div class="side">
-      <div class="box"><h3>🎵 SONANDO AHORA</h3><div class="marquee"><span id="song">🎵 RADIO LA MIA STEREO ONLINE - EN VIVO 🎵</span></div><div class="wave-box"><canvas id="waveCanvas" width="360" height="84"></canvas></div><div style="display:flex;justify-content:space-between;font-size:11px;color:#888;margin-top:8px"><span id="status">CONECTANDO...</span><span>EN VIVO • MP3 196KBPS</span></div></div>
+      <div class="box"><h3>🎵 SONANDO AHORA</h3><div class="marquee"><span id="song">🎵 RADIO LA MIA STEREO ONLINE - EN VIVO 🎵</span></div><div style="font-size:12px;color:#aaa;margin-top:4px"><span id="artistLine">Conectando...</span> • <span id="listenersLine">👥 0 oyentes</span></div><div class="wave-box"><canvas id="waveCanvas" width="360" height="84"></canvas></div><div style="display:flex;justify-content:space-between;font-size:11px;color:#888;margin-top:8px"><span id="status">CONECTANDO...</span><span>EN VIVO • MP3 192KBPS</span></div></div>
       <div class="box"><h3>📲 ACCIONES RÁPIDAS</h3><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><button onclick="compartir()" style="padding:12px;border-radius:12px;border:1px solid #ffffff22;background:#ffffff0d;color:#fff;font-weight:700;cursor:pointer">📲 Compartir</button><button id="chatBtn2" style="padding:12px;border-radius:12px;border:1px solid #ffffff22;background:#ffffff0d;color:#fff;font-weight:700;cursor:pointer">💬 Chat en vivo</button></div><a href="https://radiolamiastereo.github.io/RadioLamiaV2.apk" style="display:block;text-align:center;margin-top:10px;padding:12px;border-radius:12px;background:#00ff88;color:#04120a;font-weight:800;text-decoration:none">📥 DESCARGAR APP</a></div>
     </div>
   </div>
-  <div class="grid-3"><div class="card-mini"><b>🎧 24/7</b><span>Música sin parar</span></div><div class="card-mini"><b>📻 Guayaquil • EC</b><span>Hecho en Ecuador</span></div><div class="card-mini"><b>💬 Chat en vivo</b><span>Pide tu canción</span></div></div>
+  <div class="grid-3"><div class="card-mini"><b>🎧 24/7</b><span>Música sin parar</span></div><div class="card-mini"><b>📻 Guayaquil • EC</b><span>Hecho en Ecuador</span></div><div class="card-mini"><b id="listenersCard">👥 0</b><span>Oyentes en vivo</span></div></div>
   <section id="pedidos">
     <h2>📩 Pedidos & Dedicatorias - Para Todos</h2>
     <div class="dos-col">
@@ -138,7 +138,7 @@ footer{max-width:1200px;margin:0 auto;padding:20px;text-align:center;font-size:1
   <section id="nosotros"><h2>ℹ️ Nosotros</h2><div class="box" style="line-height:1.6;color:#ccc">RADIO LA MIA STEREO ONLINE es una radio online desde Guayaquil, Ecuador. Transmitimos para todo el mundo. Escúchanos en esta web, en nuestra app o comparte el link con tus amigos.</div></section>
 </main>
 <footer>RADIO LA MIA STEREO ONLINE © 2026 • HECHO EN GUAYAQUIL • DJ ALFA</footer>
-<div class="player-bar"><div class="progress-fixed"><div id="fill"></div></div><div class="player-inner"><img class="p-cover" src="https://radiolamiastereo.github.io/logo.webp" onerror="this.src='https://radiolamiastereo.github.io/logo.png'" alt=""><div class="p-info"><b>RADIO LA MIA STEREO ONLINE</b><span>DJ ALFA • GUAYAQUIL</span><div class="p-song" id="songMini">🎵 En vivo...</div></div><div class="p-wave"><canvas id="waveMini" width="220" height="40"></canvas></div><div class="p-controls"><button class="btn" onclick="compartir()">↗️</button><button class="btn play-main" id="playBtn">▶️</button><button class="btn" id="chatBtn">👥</button><button class="btn" id="volBtn">🔊</button></div><div class="p-actions"><a href="https://radiolamiastereo.github.io/RadioLamiaV2.apk" class="dl hide-m">📥 APP</a></div></div></div>
+<div class="player-bar"><div class="progress-fixed"><div id="fill"></div></div><div class="player-inner"><img class="p-cover" id="pCover" src="https://radiolamiastereo.github.io/logo.webp" onerror="this.src='https://radiolamiastereo.github.io/logo.png'" alt=""><div class="p-info"><b>RADIO LA MIA STEREO ONLINE</b><span>DJ ALFA • GUAYAQUIL</span><div class="p-song" id="songMini">🎵 En vivo...</div></div><div class="p-wave"><canvas id="waveMini" width="220" height="40"></canvas></div><div class="p-controls"><button class="btn" onclick="compartir()">↗️</button><button class="btn play-main" id="playBtn">▶️</button><button class="btn" id="chatBtn">👥</button><button class="btn" id="volBtn">🔊</button></div><div class="p-actions"><a href="https://radiolamiastereo.github.io/RadioLamiaV2.apk" class="dl hide-m">📥 APP</a></div></div></div>
 <div class="chat-panel" id="chatPanel"><div class="chat-head"><span style="color:#00ff88">●</span><b>CHAT EN VIVO - RADIO LA MIA STEREO ONLINE</b><button class="chat-mini-play" id="chatPlayBtn">▶️</button><button class="chat-close" id="chatClose">✕</button></div><iframe id="chatFrame" class="chat-frame" src="" title="Chat en vivo" loading="lazy" allow="clipboard-write"></iframe></div>
 
 <audio id="audio" preload="auto" autoplay playsinline>
@@ -147,7 +147,7 @@ footer{max-width:1200px;margin:0 auto;padding:20px;text-align:center;font-size:1
 
 <script>
 const STREAM_BASE = "https://streampanel.online/8790/stream";
-const STREAM_ID = "8790";
+const METADATA_URL = "https://streampanel.online/api/metadata/la-mia-stereo-online-c4a9d3";
 let a=document.getElementById('audio'),btn=document.getElementById('playBtn'),status=document.getElementById('status'),fill=document.getElementById('fill'),vol=document.getElementById('volBtn');
 let playing=false;
 let chatPanel=document.getElementById('chatPanel'), chatFrame=document.getElementById('chatFrame'), chatBtn=document.getElementById('chatBtn'), chatClose=document.getElementById('chatClose'), chatPlayBtn=document.getElementById('chatPlayBtn'), chatBtn2=document.getElementById('chatBtn2');
@@ -156,7 +156,6 @@ function abrirChat(){ chatPanel.classList.add('open'); document.body.style.overf
 function cerrarChat(){ chatPanel.classList.remove('open'); document.body.style.overflow=''; chatBtn.textContent='👥'; }
 chatBtn.onclick=()=>{ chatPanel.classList.contains('open')?cerrarChat():abrirChat(); };
 chatBtn2.onclick=abrirChat; chatClose.onclick=cerrarChat;
-
 let canvas=document.getElementById('waveCanvas'), ctx=canvas.getContext('2d');
 let canvasMini=document.getElementById('waveMini'), ctxMini=canvasMini.getContext('2d');
 let rafId=null, t=0, amp1=3, amp2=3, amp3=3;
@@ -189,8 +188,6 @@ a.addEventListener('waiting',()=>{ if(playing) status.textContent='CARGANDO BUFF
 a.addEventListener('playing',()=>{ status.textContent='● EN VIVO - SONANDO'; fill.style.width='100%'; });
 a.addEventListener('error',()=>{ if(playing) resetPlayUI('ERROR DE SEÑAL - TOCA DE NUEVO'); });
 a.addEventListener('stalled',()=>{ if(playing) status.textContent='SEÑAL LENTA... REINTENTANDO'; });
-
-// AUTOPLAY AL CARGAR
 async function intentarAutoplay(){
   try{
     recargarStream();
@@ -215,8 +212,10 @@ async function intentarAutoplay(){
 window.addEventListener('load', intentarAutoplay);
 document.addEventListener('DOMContentLoaded', intentarAutoplay);
 
-// ===== NOMBRE DE LA CANCION SONANDO - STREAMPANEL =====
+// ===== NOMBRE DE LA CANCION - API OFICIAL STREAMPANEL =====
 let songEl=document.getElementById('song'), songMini=document.getElementById('songMini');
+let artistLine=document.getElementById('artistLine'), listenersLine=document.getElementById('listenersLine'), listenersCard=document.getElementById('listenersCard');
+let pCover=document.getElementById('pCover'), heroCover=document.getElementById('heroCover');
 let historialEl=document.getElementById('historial');
 let historial=[];
 let lastSong='';
@@ -228,73 +227,47 @@ function renderHistorial(){
     return `<div class="hist-item"><b>${h.titulo}</b><span>${h.hora}</span></div>`;
   }).join('');
 }
-function setSong(txt){
-  txt=(txt||'').trim();
-  if(!txt || txt===lastSong) return;
-  if(txt.toLowerCase().includes('radio la mia') && txt.length<30){
-    songEl.textContent='🎵 RADIO LA MIA STEREO ONLINE - EN VIVO 🎵';
-    songMini.textContent='🎵 RADIO LA MIA STEREO ONLINE - En Vivo';
+function setSongCompleto(artista, titulo, coverUrl, oyentes){
+  let textoCompleto = artista ? (artista + ' - ' + titulo) : titulo;
+  if(!textoCompleto || textoCompleto===lastSong){
+    // Igual actualiza oyentes y carátula aunque no cambie la canción
+    if(oyentes!=null){ listenersLine.textContent='👥 '+oyentes+' oyentes'; listenersCard.textContent='👥 '+oyentes; }
     return;
   }
-  lastSong=txt;
-  songEl.textContent='🎵 '+txt+' 🎵';
-  songEl.classList.toggle('corto', txt.length<28);
-  songMini.textContent='🎵 '+txt;
-  document.title=txt+' - RADIO LA MIA STEREO ONLINE';
-  if(!historial[0] || historial[0].titulo!==txt){
-    historial.unshift({titulo:txt, hora: horaAhora()});
-    historial = historial.slice(0,10);
-    renderHistorial();
+  lastSong = textoCompleto;
+  songEl.textContent = '🎵 ' + textoCompleto + ' 🎵';
+  songEl.classList.toggle('corto', textoCompleto.length < 28);
+  songMini.textContent = '🎵 ' + textoCompleto;
+  document.title = textoCompleto + ' - RADIO LA MIA STEREO ONLINE';
+  if(artistLine) artistLine.textContent = artista || titulo;
+  if(oyentes!=null){ listenersLine.textContent='👥 '+oyentes+' oyentes'; listenersCard.textContent='👥 '+oyentes; }
+  if(coverUrl){
+    // La carátula viene como "/img/..." hay que ponerle el dominio
+    let urlFinal = coverUrl.startsWith('http') ? coverUrl : 'https://streampanel.online' + coverUrl;
+    pCover.src = urlFinal;
+    heroCover.src = urlFinal;
   }
-}
-const URLS_METADATA = [
-  `https://streampanel.online/${STREAM_ID}/status-json.xsl`,
-  `https://streampanel.online/${STREAM_ID}/currentsong`,
-  `https://streampanel.online/${STREAM_ID}/stats`,
-  `https://streampanel.online/${STREAM_ID}/7.html`,
-  `https://api.allorigins.win/raw?url=${encodeURIComponent(`https://streampanel.online/${STREAM_ID}/status-json.xsl`)}`,
-  `https://api.allorigins.win/raw?url=${encodeURIComponent(`https://streampanel.online/${STREAM_ID}/currentsong`)}`
-];
-async function probarURL(url){
-  try{
-    let res = await fetch(url + (url.includes('?') ? '&' : '?') + '_t=' + Date.now());
-    if(!res.ok) return null;
-    let texto = await res.text();
-    if(!texto) return null;
-    if(texto.trim().startsWith('{')){
-      try{
-        let data = JSON.parse(texto);
-        let src = data.icestats?.source;
-        if(Array.isArray(src)) src = src.find(s=> (s.listenurl||'').includes(STREAM_ID)) || src[0];
-        let titulo = src?.yp_currently_playing || src?.title || '';
-        if(src?.artist && src?.title && !titulo.includes('-')) titulo = src.artist + ' - ' + src.title;
-        if(titulo) return titulo;
-      }catch(e){}
-    }
-    if(texto.includes('<icestats') || texto.includes('<SHOUTCAST')){
-      let m = texto.match(/<title>(.*?)<\/title>/i) || texto.match(/yp_currently_playing[^>]*>(.*?)</i);
-      if(m) return m[1];
-    }
-    if(texto.includes('<BODY>')){
-      let limpio = texto.replace(/<[^>]*>/g, '').trim();
-      let partes = limpio.split(',');
-      let posible = partes[partes.length-1]?.trim();
-      if(posible && posible.length>2 && posible.length<120) return posible;
-    } else {
-      let t = texto.replace(/<[^>]*>/g, '').trim();
-      if(t.length>2 && t.length<150 && !t.includes('<!DOCTYPE')) return t;
-    }
-    return null;
-  }catch(e){ return null; }
+  historial.unshift({titulo: textoCompleto, hora: horaAhora()});
+  historial = historial.slice(0,10);
+  renderHistorial();
 }
 async function actualizarCancion(){
-  for(let url of URLS_METADATA){
-    let titulo = await probarURL(url);
-    if(titulo){ setSong(titulo); return; }
-  }
+  try{
+    let res = await fetch(METADATA_URL + '?_t=' + Date.now());
+    if(!res.ok) return;
+    let data = await res.json();
+    // console.log('METADATA:', data);
+    if(!data.success && !data.title && !data.titulo) return;
+    let titulo = data.title || data.titulo || '';
+    let artista = data.artist || data.artista || '';
+    let cover = data.cover || data.caratula || '';
+    let oyentes = data.listeners ?? data.oyentes ?? null;
+    if(!titulo) return;
+    setSongCompleto(artista, titulo, cover, oyentes);
+  }catch(e){ console.log('Error metadata:', e); }
 }
 actualizarCancion();
-setInterval(actualizarCancion, 10000);
+setInterval(actualizarCancion, 5000);
 renderHistorial();
 
 // ===== FIREBASE PEDIDOS =====
