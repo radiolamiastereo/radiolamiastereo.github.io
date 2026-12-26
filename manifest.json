@@ -1,0 +1,15 @@
+{
+  "name": "RADIO LA MIA STEREO ONLINE",
+  "short_name": "La Mia Stereo",
+  "description": "Radio online en vivo desde Guayaquil con DJ ALFA",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#02030a",
+  "theme_color": "#02030a",
+  "icons": [
+    { "src": "logo.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "logo.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
