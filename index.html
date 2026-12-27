@@ -172,7 +172,6 @@ footer{max-width:1200px;margin:0 auto;padding:20px 14px;text-align:center;font-s
 <script>
 const STREAM_BASE="https://streampanel.online/8790/stream";
 const METADATA_URL="https://streampanel.online/api/metadata/la-mia-stereo-online-c4a9d3";
-const PLAYER_URL="https://streampanel.online/api/player/la-mia-stereo-online-c4a9d3";
 const LOGO="https://radiolamiastereo.github.io/logo.png";
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
@@ -339,62 +338,11 @@ async function actualizarCancion(){
   }catch(e){}
 }
 
-/* ===== BITRATE EXACTO DEL ICECAST MP3 ===== */
+/* ===== BITRATE EXACTO LEÍDO DEL AUDIO MP3 ===== */
 let bitrateLine=$('bitrateLine'),midiendoBitrate=false;
-function pintarBitrate(kbps){
-  bitrateLine.textContent='EN VIVO • MP3 '+kbps+' KBPS';
-  try{sessionStorage.setItem('bitrateRadio2',JSON.stringify({kbps:kbps,cuando:Date.now()}));}catch(e){}
-}
-function buscarBitrateEnObjeto(obj){
-  if(!obj||typeof obj!=='object')return 0;
-  for(let clave in obj){
-    let valor=obj[clave];
-    if(/bitrate|kbps|quality|calidad/i.test(clave)){
-      let n=parseInt(String(valor).replace(/[^\d]/g,''));
-      if(n>1000)n=Math.round(n/1000);
-      if(n>=32&&n<=320)return n;
-    }
-    if(typeof valor==='string'&&valor.includes('bitrate=')){
-      let n=parseInt((valor.match(/bitrate=(\d+)/)||[])[1]);
-      if(n>=32&&n<=320)return n;
-    }
-    if(typeof valor==='object'){
-      let encontrado=buscarBitrateEnObjeto(valor);
-      if(encontrado)return encontrado;
-    }
-  }
-  return 0;
-}
-async function bitrateDelServidor(){
-  const rutas=[
-    PLAYER_URL,
-    METADATA_URL,
-    'https://streampanel.online/8790/status.xsl',
-    'https://api.codetabs.com/v1/proxy?quest='+encodeURIComponent(PLAYER_URL),
-    'https://api.allorigins.win/raw?url='+encodeURIComponent(PLAYER_URL),
-    'https://streampanel.online/8790/7.html'
-  ];
-  for(let url of rutas){
-    try{
-      let control=new AbortController();
-      let corte=setTimeout(()=>control.abort(),8000);
-      let r=await fetch(url,{signal:control.signal,cache:'no-store'});
-      clearTimeout(corte);
-      if(!r.ok)continue;
-      let texto=await r.text();
-      if(/Could not provide XSLT/i.test(texto))continue;
-      let kbps=0;
-      try{kbps=buscarBitrateEnObjeto(JSON.parse(texto));}catch(e){}
-      if(!kbps){
-        let m=texto.match(/bitrate[^0-9]{0,40}(\d{2,3})/i)
-             ||texto.match(/(\d{2,3})\s*kbps/i)
-             ||texto.match(/audio_bitrate[^0-9]{0,20}(\d+)/i);
-        if(m){kbps=parseInt(m[1]);if(kbps>1000)kbps=Math.round(kbps/1000);}
-      }
-      if(kbps>=32&&kbps<=320)return kbps;
-    }catch(e){}
-  }
-  return 0;
+function pintarBitrate(kbps,origen){
+  bitrateLine.textContent='EN VIVO • MP3 '+kbps+' KBPS'+(origen?' ('+origen+')':'');
+  try{sessionStorage.setItem('bitrateRadio5',JSON.stringify({kbps:kbps,origen:origen||'',cuando:Date.now()}));}catch(e){}
 }
 /* Lee el bitrate exacto de la cabecera de los frames MP3 */
 function bitrateDesdeFrames(datos){
@@ -425,27 +373,26 @@ function bitrateDesdeFrames(datos){
   for(let k in conteo)if(conteo[k]>veces){veces=conteo[k];mejor=+k;}
   return veces>=3?mejor:0;
 }
-/* Junta un pedazo del stream y le lee las cabeceras MP3 */
+/* Lee el stream y confirma el bitrate apenas llegan los primeros KB */
 async function medirDesde(url){
   let control=new AbortController();
-  let corte=setTimeout(()=>control.abort(),15000);
+  let corte=setTimeout(()=>control.abort(),12000);
   try{
     let r=await fetch(url,{signal:control.signal,cache:'no-store'});
     if(!r.ok||!r.body)throw 0;
-    let cabecera=r.headers.get('icy-br')||r.headers.get('ice-audio-info');
-    let deCabecera=cabecera&&parseInt((cabecera.match(/\d+/)||[])[0]);
-    if(deCabecera>=32&&deCabecera<=320)return deCabecera;
     let lector=r.body.getReader(),pedazos=[],total=0;
-    while(total<131072){
+    while(total<65536){
       let resultado=await lector.read();
       if(resultado.done)break;
       pedazos.push(resultado.value);
       total+=resultado.value.byteLength;
+      if(total>=8192){
+        let datos=new Uint8Array(total),pos=0;
+        pedazos.forEach(p=>{datos.set(p,pos);pos+=p.byteLength;});
+        let kbps=bitrateDesdeFrames(datos);
+        if(kbps)return kbps;
+      }
     }
-    let datos=new Uint8Array(total),pos=0;
-    pedazos.forEach(p=>{datos.set(p,pos);pos+=p.byteLength;});
-    let kbps=bitrateDesdeFrames(datos);
-    if(kbps)return kbps;
     throw 0;
   }finally{
     clearTimeout(corte);
@@ -455,27 +402,26 @@ async function medirDesde(url){
 async function medirBitrateReal(){
   if(midiendoBitrate||document.hidden)return;
   try{
-    let guardado=JSON.parse(sessionStorage.getItem('bitrateRadio2')||'null');
-    if(guardado&&Date.now()-guardado.cuando<10*60*1000){pintarBitrate(guardado.kbps);return;}
+    let guardado=JSON.parse(sessionStorage.getItem('bitrateRadio5')||'null');
+    if(guardado&&Date.now()-guardado.cuando<10*60*1000){pintarBitrate(guardado.kbps,guardado.origen);return;}
   }catch(e){}
   midiendoBitrate=true;
   bitrateLine.textContent='EN VIVO • MP3 • MIDIENDO...';
 
-  let kbps=await bitrateDelServidor();
-  if(kbps){pintarBitrate(kbps);midiendoBitrate=false;return;}
-
+  /* Solo el bitrate real leído de tu audio, sin dato del servidor */
+  let fresco=STREAM_BASE+'?nocache='+Date.now();
   const intentos=[
-    STREAM_BASE,
-    'https://corsproxy.io/?url='+encodeURIComponent(STREAM_BASE),
-    'https://api.cors.lol/?url='+encodeURIComponent(STREAM_BASE),
-    'https://api.codetabs.com/v1/proxy?quest='+encodeURIComponent(STREAM_BASE),
-    'https://api.allorigins.win/raw?url='+encodeURIComponent(STREAM_BASE),
-    'https://cors.eu.org/'+STREAM_BASE
+    fresco,
+    'https://corsproxy.io/?url='+encodeURIComponent(fresco),
+    'https://api.cors.lol/?url='+encodeURIComponent(fresco),
+    'https://api.codetabs.com/v1/proxy?quest='+encodeURIComponent(fresco),
+    'https://cors.eu.org/'+fresco,
+    'https://api.allorigins.win/raw?url='+encodeURIComponent(fresco)
   ];
   for(let url of intentos){
     try{
-      kbps=await medirDesde(url);
-      if(kbps>=32&&kbps<=320){pintarBitrate(kbps);midiendoBitrate=false;return;}
+      let kbps=await medirDesde(url);
+      if(kbps>=32&&kbps<=320){pintarBitrate(kbps,'AUDIO');midiendoBitrate=false;return;}
     }catch(e){}
   }
   bitrateLine.textContent='EN VIVO • MP3';
