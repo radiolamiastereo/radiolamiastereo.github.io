@@ -28,7 +28,7 @@
 <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-database-compat.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-:root{--c1:#00e5ff;--c2:#ff00aa}
+:root{--c1:#00e5ff;--c2:#ff00aa;--altoPlayer:82px}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;text-size-adjust:100%}
 body{background:radial-gradient(800px 400px at 15% 0%, #00e5ff44 0%, transparent 60%),radial-gradient(800px 400px at 90% 100%, #ff00aa33 0%, transparent 60%),linear-gradient(180deg,#00e5ff 0%, #004466 18%, #02030a 55%, #000 100%);font-family:system-ui,-apple-system,Roboto,Arial,sans-serif;color:#fff;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;overflow-x:hidden;width:100%}
 img,canvas,iframe,video{max-width:100%}
@@ -57,9 +57,9 @@ main{width:100%;max-width:1200px;margin:0 auto;padding:16px 14px 150px;flex:1}
 .box{background:#0a0c22cc;border:1px solid #ffffff22;border-radius:18px;padding:16px;min-width:0}
 .box h3{font-size:12px;letter-spacing:1.5px;color:#aaa;margin-bottom:10px}
 .marquee{overflow:hidden;white-space:nowrap;height:26px;display:flex;align-items:center}
-.marquee span{display:inline-block;font-weight:800;font-size:clamp(14px,4vw,16px);animation:vaiven 7s ease-in-out infinite alternate;will-change:transform}
-@keyframes vaiven{0%{transform:translateX(5%)}15%{transform:translateX(5%)}85%{transform:translateX(-5%)}100%{transform:translateX(-5%)}}
-.marquee span.corto{animation:none}
+.marquee span{display:inline-block;font-weight:800;font-size:clamp(14px,4vw,16px);will-change:transform}
+.marquee span.moviendo{animation:vaiven var(--durVaiven,8s) ease-in-out infinite alternate}
+@keyframes vaiven{0%,12%{transform:translateX(0)}88%,100%{transform:translateX(var(--desplaza,0px))}}
 .wave-box{height:72px}
 .wave-box canvas{width:100%;height:100%;display:block}
 .grid-3{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-top:20px}
@@ -92,7 +92,7 @@ section h2{font-size:clamp(19px,5.5vw,22px);margin-bottom:12px}
 .hist-item.ahora span{color:#00ff88}
 .badge-ahora{background:#00ff88;color:#04120a;font-size:10px;padding:3px 7px;border-radius:99px;font-weight:800;margin-left:6px;white-space:nowrap}
 footer{max-width:1200px;margin:0 auto;padding:20px 14px;text-align:center;font-size:12px;color:#777;width:100%}
-.player-bar{position:fixed;left:0;right:0;bottom:0;z-index:100;background:rgba(10,12,34,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid #ffffff33;padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
+.player-bar{position:fixed;left:0;right:0;bottom:0;z-index:300;background:rgba(10,12,34,.97);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid #ffffff33;padding:10px 12px calc(10px + env(safe-area-inset-bottom))}
 .player-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:flex-start;gap:12px}
 .p-cover{width:52px;height:52px;border-radius:12px;object-fit:cover;flex-shrink:0;border:1px solid #ffffff33}
 .p-info{flex:1;min-width:0}
@@ -110,12 +110,11 @@ footer{max-width:1200px;margin:0 auto;padding:20px 14px;text-align:center;font-s
 .p-actions .dl{background:#00ff88;color:#04120a;border:none}
 .progress-fixed{position:absolute;top:0;left:0;right:0;height:3px;background:#ffffff1a}
 #fill{height:100%;width:0%;background:linear-gradient(90deg,var(--c1),var(--c2));transition:width .4s}
-.chat-panel{position:fixed;inset:0;width:100vw;height:100dvh;background:#02030a;z-index:200;display:flex;flex-direction:column;transform:translateY(105%);transition:transform .45s,visibility 0s .45s;visibility:hidden}
-.chat-panel.open{transform:translateY(0);visibility:visible;transition:transform .45s,visibility 0s}
+.chat-panel{position:fixed;top:0;left:0;right:0;bottom:calc(var(--altoPlayer) + env(safe-area-inset-bottom));width:100vw;background:#02030a;z-index:200;display:flex;flex-direction:column;transform:translateY(105%);transition:transform .45s ease,visibility 0s .45s;visibility:hidden}
+.chat-panel.open{transform:translateY(0);visibility:visible;transition:transform .45s ease,visibility 0s}
 .chat-head{padding:12px;padding-top:max(12px,env(safe-area-inset-top));display:flex;align-items:center;gap:10px;background:linear-gradient(90deg,#00e5ff33,#ff00aa22);border-bottom:1px solid #ffffff22}
 .chat-head b{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:14px}
 .chat-head button{width:44px;height:44px;border-radius:50%;border:none;cursor:pointer;display:grid;place-items:center;font-size:16px;flex-shrink:0}
-.chat-mini-play{background:linear-gradient(135deg,#00e5ff,#ff00aa);color:#fff;order:-1}
 .chat-close{background:#ffffff1a;color:#fff}
 .chat-frame{flex:1;width:100%;border:none;background:#fff;min-height:0}
 @media(max-width:900px){.hero{grid-template-columns:1fr}.hero-card{min-height:320px}.dos-col{grid-template-columns:1fr}.p-wave{display:none}nav{display:none}.logo{flex:1}}
@@ -123,7 +122,7 @@ footer{max-width:1200px;margin:0 auto;padding:20px 14px;text-align:center;font-s
 @media(max-width:400px){header{padding:8px 10px}.logo img{width:38px;height:38px}.logo b{font-size:12px}.logo span{font-size:9px;letter-spacing:1px}.live-pill{padding:6px 8px;font-size:10px}main{padding:12px 10px 145px}.hero-card{min-height:240px}.grid-3{grid-template-columns:1fr 1fr 1fr;gap:6px}.card-mini{padding:8px 4px}.card-mini b{font-size:13px}.box{padding:12px}.player-inner{gap:8px}.p-cover{width:44px;height:44px}.p-actions{display:none}.btn{width:40px;height:40px}.play-main{width:52px;height:52px}}
 @media(max-width:340px){.logo b{font-size:11px}.live-pill{font-size:9px;padding:5px 7px}.grid-3{grid-template-columns:1fr}.hero-card{min-height:220px}.p-info b{font-size:11px}.p-controls{gap:4px}}
 @media(min-width:1200px){.hero-card{min-height:480px}.player-inner{gap:22px}.p-wave{width:220px}}
-@media(max-height:500px) and (orientation:landscape){.hero-card{min-height:220px}main{padding-bottom:110px}.player-bar{padding:6px 10px calc(6px + env(safe-area-inset-bottom))}}
+@media(max-height:500px) and (orientation:landscape){.hero-card{min-height:220px}main{padding-bottom:110px}.player-bar{padding:6px 10px calc(6px + env(safe-area-inset-bottom))}:root{--altoPlayer:68px}}
 </style></head>
 <body>
 <header>
@@ -133,9 +132,9 @@ footer{max-width:1200px;margin:0 auto;padding:20px 14px;text-align:center;font-s
 </header>
 <main id="inicio">
   <div class="hero">
-    <div class="hero-card"><img class="bg" id="heroCover" src="https://radiolamiastereo.github.io/logo.webp" onerror="this.onerror=null;this.src='https://radiolamiastereo.github.io/logo.png'" alt="RADIO LA MIA STEREO ONLINE"><div class="hero-info"><h1>RADIO LA MIA<br>STEREO ONLINE</h1><p>DJ ALFA • EN VIVO</p><div class="desc">La radio que te acompaña en Guayaquil. Música, saludos y buena vibra todo el día. Dale play abajo y únete al chat en vivo.</div></div></div>
+    <div class="hero-card"><img class="bg" src="https://radiolamiastereo.github.io/logo.webp" onerror="this.onerror=null;this.src='https://radiolamiastereo.github.io/logo.png'" alt="RADIO LA MIA STEREO ONLINE"><div class="hero-info"><h1>RADIO LA MIA<br>STEREO ONLINE</h1><p>DJ ALFA • EN VIVO</p><div class="desc">La radio que te acompaña en Guayaquil. Música, saludos y buena vibra todo el día. Dale play abajo y únete al chat en vivo.</div></div></div>
     <div class="side">
-      <div class="box"><h3>🎵 SONANDO AHORA</h3><div class="marquee"><span id="song">🎵 RADIO LA MIA STEREO ONLINE - EN VIVO 🎵</span></div><div style="font-size:12px;color:#aaa;margin-top:4px"><span id="artistLine">Conectando...</span> • <span id="listenersLine">👥 0 oyentes</span></div><div class="wave-box"><canvas id="waveCanvas" width="360" height="84"></canvas></div><div style="display:flex;justify-content:space-between;font-size:11px;color:#888;margin-top:8px"><span id="status">CONECTANDO...</span><span>EN VIVO • MP3 192KBPS</span></div></div>
+      <div class="box"><h3>🎵 SONANDO AHORA</h3><div class="marquee" id="marquee"><span id="song">🎵 RADIO LA MIA STEREO ONLINE - EN VIVO 🎵</span></div><div style="font-size:12px;color:#aaa;margin-top:4px"><span id="artistLine">Conectando...</span> • <span id="listenersLine">👥 0 oyentes</span></div><div class="wave-box"><canvas id="waveCanvas" width="360" height="84"></canvas></div><div style="display:flex;justify-content:space-between;font-size:11px;color:#888;margin-top:8px"><span id="status">CONECTANDO...</span><span id="bitrateLine">EN VIVO • MP3 • MIDIENDO...</span></div></div>
       <div class="box"><h3>📲 ACCIONES RÁPIDAS</h3><div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><button onclick="compartir()" style="padding:12px;border-radius:12px;border:1px solid #ffffff22;background:#ffffff0d;color:#fff;font-weight:700;cursor:pointer;min-height:48px">📲 Compartir</button><button id="chatBtn2" style="padding:12px;border-radius:12px;border:1px solid #ffffff22;background:#ffffff0d;color:#fff;font-weight:700;cursor:pointer;min-height:48px">💬 Chat en vivo</button></div><button id="btnInstalar" style="display:none;width:100%;margin-top:10px;padding:12px;border-radius:12px;border:none;background:linear-gradient(135deg,#00e5ff,#ff00aa);color:#fff;font-weight:800;cursor:pointer;min-height:48px">📲 INSTALAR APP EN TU CELULAR</button><a href="https://radiolamiastereo.github.io/RadioLamiaV2.apk" style="display:block;text-align:center;margin-top:10px;padding:12px;border-radius:12px;background:#00ff88;color:#04120a;font-weight:800;text-decoration:none">📥 DESCARGAR APP</a></div>
     </div>
   </div>
@@ -152,10 +151,10 @@ footer{max-width:1200px;margin:0 auto;padding:20px 14px;text-align:center;font-s
         <label>Para quién / Mensaje</label>
         <textarea id="fMensaje" placeholder="Ej: Para mi novia, te amo ❤️" maxlength="200"></textarea>
         <button class="btn-enviar" id="btnEnviar" onclick="enviarPedido()">📩 PUBLICAR PEDIDO PARA TODOS</button>
-        <p style="font-size:11px;color:#777;margin-top:10px">Tu pedido se publica para TODOS los que visitan la página al instante.</p>
+        <p style="font-size:11px;color:#777;margin-top:10px">Tu pedido se publica para TODOS al instante. Solo 1 pedido por minuto.</p>
       </div>
       <div>
-        <div class="box"><h3>💬 ÚLTIMOS PEDIDOS EN VIVO - TODOS LO VEN</h3><div id="listaPedidos"><p style="color:#888;font-size:13px">Conectando con la radio...</p></div><div id="debugFirebase" style="display:none"></div></div>
+        <div class="box"><h3>💬 ÚLTIMOS PEDIDOS EN VIVO - TODOS LO VEN</h3><div id="listaPedidos"><p style="color:#888;font-size:13px">Conectando con la radio...</p></div></div>
         <div class="box" style="margin-top:16px"><h3>🎵 ÚLTIMAS CANCIONES QUE SONARON</h3><div id="historial"><p style="color:#888;font-size:13px">En vivo...</p></div></div>
       </div>
     </div>
@@ -164,51 +163,50 @@ footer{max-width:1200px;margin:0 auto;padding:20px 14px;text-align:center;font-s
   <section id="nosotros"><h2>ℹ️ Nosotros</h2><div class="box" style="line-height:1.6;color:#ccc">RADIO LA MIA STEREO ONLINE es una radio online desde Guayaquil, Ecuador. Transmitimos para todo el mundo. Escúchanos en esta web, en nuestra app o comparte el link con tus amigos.</div></section>
 </main>
 <footer>RADIO LA MIA STEREO ONLINE © 2026 • HECHO EN GUAYAQUIL • DJ ALFA</footer>
+
 <div class="player-bar"><div class="progress-fixed"><div id="fill"></div></div><div class="player-inner"><div class="p-controls"><button class="btn play-main" id="playBtn" aria-label="Reproducir">▶️</button><button class="btn" onclick="compartir()" aria-label="Compartir">↗️</button><button class="btn" id="chatBtn" aria-label="Chat">👥</button><button class="btn" id="volBtn" aria-label="Volumen">🔊</button></div><img class="p-cover" id="pCover" src="https://radiolamiastereo.github.io/logo.webp" onerror="this.onerror=null;this.src='https://radiolamiastereo.github.io/logo.png'" alt=""><div class="p-info"><b>RADIO LA MIA STEREO ONLINE</b><span>DJ ALFA • GUAYAQUIL</span><div class="p-song" id="songMini">🎵 En vivo...</div></div><div class="p-wave"><canvas id="waveMini" width="220" height="40"></canvas></div><div class="p-actions"><a href="https://radiolamiastereo.github.io/RadioLamiaV2.apk" class="dl hide-m">📥 APP</a></div></div></div>
-<div class="chat-panel" id="chatPanel"><div class="chat-head"><button class="chat-mini-play" id="chatPlayBtn">▶️</button><span style="color:#00ff88">●</span><b>CHAT EN VIVO - RADIO LA MIA STEREO ONLINE</b><button class="chat-close" id="chatClose">✕</button></div><iframe id="chatFrame" class="chat-frame" src="" title="Chat en vivo" loading="lazy" allow="clipboard-write"></iframe></div>
-<audio id="audio" preload="none" autoplay playsinline></audio>
+
+<div class="chat-panel" id="chatPanel"><div class="chat-head"><span style="color:#00ff88">●</span><b>CHAT EN VIVO - RADIO LA MIA STEREO ONLINE</b><button class="chat-close" id="chatClose">✕</button></div><iframe id="chatFrame" class="chat-frame" src="" title="Chat en vivo" loading="lazy" allow="clipboard-write"></iframe></div>
+
+<audio id="audio" preload="none" playsinline></audio>
 <script>
 const STREAM_BASE="https://streampanel.online/8790/stream";
 const METADATA_URL="https://streampanel.online/api/metadata/la-mia-stereo-online-c4a9d3";
+const PLAYER_URL="https://streampanel.online/api/player/la-mia-stereo-online-c4a9d3";
 const LOGO="https://radiolamiastereo.github.io/logo.png";
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let a=document.getElementById('audio'),btn=document.getElementById('playBtn'),statusEl=document.getElementById('status'),fill=document.getElementById('fill'),vol=document.getElementById('volBtn');
-let playing=false,conectando=false,quiereEscuchar=false,reintentoTimer=null,ultimoAudioOk=Date.now(),autoplayYaPaso=false;
+const $=id=>document.getElementById(id);
+let a=$('audio'),btn=$('playBtn'),statusEl=$('status'),fill=$('fill'),vol=$('volBtn');
+let playing=false,conectando=false,quiereEscuchar=false,reintentoTimer=null,ultimoAudioOk=Date.now();
 let cancionActual={titulo:'RADIO LA MIA STEREO ONLINE',artista:'DJ ALFA • GUAYAQUIL',cover:LOGO};
-let chatPanel=document.getElementById('chatPanel'),chatFrame=document.getElementById('chatFrame'),chatBtn=document.getElementById('chatBtn'),chatClose=document.getElementById('chatClose'),chatPlayBtn=document.getElementById('chatPlayBtn'),chatBtn2=document.getElementById('chatBtn2');
-let chatCargado=false;
+let chatPanel=$('chatPanel'),chatFrame=$('chatFrame'),chatBtn=$('chatBtn'),chatCargado=false;
 function abrirChat(){chatPanel.classList.add('open');document.body.style.overflow='hidden';chatBtn.textContent='💬';if(!chatCargado){chatFrame.src='https://my.cbox.ws/Chat-Radio-La-Mia-st';chatCargado=true;}}
 function cerrarChat(){chatPanel.classList.remove('open');document.body.style.overflow='';chatBtn.textContent='👥';}
 chatBtn.onclick=()=>chatPanel.classList.contains('open')?cerrarChat():abrirChat();
-chatBtn2.onclick=abrirChat;chatClose.onclick=cerrarChat;
+$('chatBtn2').onclick=abrirChat;$('chatClose').onclick=cerrarChat;
 let promptInstalar=null;
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();promptInstalar=e;document.getElementById('btnInstalar').style.display='block';});
-document.getElementById('btnInstalar').onclick=async()=>{if(!promptInstalar)return;promptInstalar.prompt();await promptInstalar.userChoice;promptInstalar=null;document.getElementById('btnInstalar').style.display='none';};
-window.addEventListener('appinstalled',()=>{document.getElementById('btnInstalar').style.display='none';});
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();promptInstalar=e;$('btnInstalar').style.display='block';});
+$('btnInstalar').onclick=async()=>{if(!promptInstalar)return;promptInstalar.prompt();await promptInstalar.userChoice;promptInstalar=null;$('btnInstalar').style.display='none';};
+window.addEventListener('appinstalled',()=>{$('btnInstalar').style.display='none';});
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}
 function actualizarMediaSession(){
   if(!('mediaSession' in navigator))return;
   try{
     const cover=cancionActual.cover||LOGO;
     const tipo=cover.toLowerCase().includes('.png')?'image/png':cover.toLowerCase().includes('.webp')?'image/webp':'image/jpeg';
-    navigator.mediaSession.metadata=new MediaMetadata({
-      title:cancionActual.titulo||'RADIO LA MIA STEREO ONLINE',
-      artist:cancionActual.artista||'DJ ALFA',
-      album:'RADIO LA MIA STEREO ONLINE',
-      artwork:[{src:cover,type:tipo},{src:LOGO,sizes:'512x512',type:'image/png'}]
-    });
+    navigator.mediaSession.metadata=new MediaMetadata({title:cancionActual.titulo||'RADIO LA MIA STEREO ONLINE',artist:cancionActual.artista||'DJ ALFA',album:'RADIO LA MIA STEREO ONLINE',artwork:[{src:cover,type:tipo},{src:LOGO,sizes:'512x512',type:'image/png'}]});
     navigator.mediaSession.playbackState=playing?'playing':'paused';
-  }catch(e){console.log('MediaSession:',e);}
+  }catch(e){}
 }
 if('mediaSession' in navigator){
-  navigator.mediaSession.setActionHandler('play',()=>{reproducir(true);});
+  navigator.mediaSession.setActionHandler('play',()=>reproducir());
   navigator.mediaSession.setActionHandler('pause',()=>pausar());
   navigator.mediaSession.setActionHandler('stop',()=>pausar());
   try{navigator.mediaSession.setActionHandler('previoustrack',null);}catch(e){}
   try{navigator.mediaSession.setActionHandler('nexttrack',null);}catch(e){}
 }
-let canvas=document.getElementById('waveCanvas'),ctx=canvas.getContext('2d');
-let canvasMini=document.getElementById('waveMini'),ctxMini=canvasMini.getContext('2d');
+let canvas=$('waveCanvas'),ctx=canvas.getContext('2d');
+let canvasMini=$('waveMini'),ctxMini=canvasMini.getContext('2d');
 let rafId=null,t=0,amp1=3,amp2=3,amp3=3;
 function dibujarEn(c,H){let W=c.canvas.width;c.clearRect(0,0,W,H);[{color:'#00e5ff',amp:amp1,freq:.045,fase:t,grosor:2.6},{color:'#ff00aa',amp:amp2,freq:.06,fase:t*1.05,grosor:2.1},{color:'#00ff88',amp:amp3,freq:.075,fase:t*1.1,grosor:1.7}].forEach(o=>{c.beginPath();for(let x=0;x<=W;x+=2){let y=H/2+Math.sin(x*o.freq+o.fase)*o.amp*(H/84);x===0?c.moveTo(x,y):c.lineTo(x,y);}c.strokeStyle=o.color;c.lineWidth=o.grosor;c.lineCap='round';c.stroke();});}
 function dibujarOndas(){t+=.10;amp1+=(8-amp1)*.15+Math.random()*2;amp2+=(7-amp2)*.15+Math.random()*2;amp3+=(6-amp3)*.15+Math.random()*2;dibujarEn(ctx,84);if(window.innerWidth>900)dibujarEn(ctxMini,40);}
@@ -218,48 +216,46 @@ function loopOndas(){if(!playing||document.hidden)return;dibujarOndas();rafId=re
 function iniciarOndas(){cancelAnimationFrame(rafId);if(playing&&!document.hidden)rafId=requestAnimationFrame(loopOndas);}
 function pararOndas(){cancelAnimationFrame(rafId);dibujarPlano();}
 document.addEventListener('visibilitychange',()=>{document.hidden?cancelAnimationFrame(rafId):iniciarOndas();});
-function setPlayingUI(){btn.textContent='⏸️';chatPlayBtn.textContent='⏸️';statusEl.textContent='● EN VIVO - SONANDO';fill.style.width='100%';actualizarMediaSession();}
-function resetPlayUI(m){playing=false;conectando=false;btn.textContent='▶️';chatPlayBtn.textContent='▶️';statusEl.textContent=m;fill.style.width='0%';pararOndas();actualizarMediaSession();}
+function setPlayingUI(){btn.textContent='⏸️';statusEl.textContent='● EN VIVO - SONANDO';fill.style.width='100%';actualizarMediaSession();}
+function resetPlayUI(m){playing=false;conectando=false;btn.textContent='▶️';statusEl.textContent=m;fill.style.width='0%';pararOndas();actualizarMediaSession();}
 function recargarStream(){a.src=STREAM_BASE+"?nocache="+Date.now();a.load();}
 function programarReconexion(){
   if(!quiereEscuchar||reintentoTimer)return;
   statusEl.textContent='SEÑAL PERDIDA - RECONECTANDO...';fill.style.width='40%';
-  reintentoTimer=setTimeout(()=>{reintentoTimer=null;if(quiereEscuchar&&!playing)reproducir(true);},3000);
+  reintentoTimer=setTimeout(()=>{reintentoTimer=null;if(quiereEscuchar&&!playing)reproducir();},3000);
 }
 function cancelarReconexion(){clearTimeout(reintentoTimer);reintentoTimer=null;}
-window.addEventListener('online',()=>{if(quiereEscuchar&&!playing)reproducir(true);});
+window.addEventListener('online',()=>{if(quiereEscuchar&&!playing)reproducir();});
 window.addEventListener('offline',()=>{if(quiereEscuchar)statusEl.textContent='SIN INTERNET - ESPERANDO...';});
 setInterval(()=>{if(quiereEscuchar&&playing&&Date.now()-ultimoAudioOk>15000){playing=false;programarReconexion();}},5000);
-async function reproducir(forzarRecarga){
+function playConLimite(ms){
+  return Promise.race([a.play(),new Promise((_,rej)=>setTimeout(()=>rej(new Error('timeout')),ms))]);
+}
+async function reproducir(){
   if(conectando)return;
-  conectando=true;quiereEscuchar=true;autoplayYaPaso=true;cancelarReconexion();
+  conectando=true;quiereEscuchar=true;cancelarReconexion();
   statusEl.textContent='CONECTANDO...';fill.style.width='25%';
   try{
-    recargarStream();
-    a.volume=1;a.muted=false;vol.textContent='🔊';
-    await a.play();
+    recargarStream();a.volume=1;a.muted=false;vol.textContent='🔊';
+    await playConLimite(12000);
     playing=true;conectando=false;ultimoAudioOk=Date.now();
-    setPlayingUI();actualizarMediaSession();iniciarOndas();
+    setPlayingUI();iniciarOndas();medirBitrateReal();
   }catch(e){
     playing=false;conectando=false;
-    if(quiereEscuchar){programarReconexion();}else{resetPlayUI('PAUSADO');}
+    if(quiereEscuchar)programarReconexion();else resetPlayUI('PAUSADO');
   }
 }
 function pausar(){
   quiereEscuchar=false;cancelarReconexion();conectando=false;playing=false;
-  a.pause();
+  a.pause();a.removeAttribute('src');a.load();
   resetPlayUI('PAUSADO');
 }
-async function togglePlay(){
-  if(playing||(conectando&&quiereEscuchar)){pausar();}
-  else{await reproducir(true);}
-}
-btn.onclick=togglePlay;chatPlayBtn.onclick=togglePlay;
+btn.onclick=()=>{(playing||(conectando&&quiereEscuchar))?pausar():reproducir();};
 vol.onclick=()=>{a.muted=!a.muted;vol.textContent=a.muted?'🔇':'🔊';};
 function compartir(){if(navigator.share){navigator.share({title:'RADIO LA MIA STEREO ONLINE',text:'Escucha RADIO LA MIA STEREO ONLINE en vivo',url:location.href}).catch(()=>{});}else{prompt('Copia el link:',location.href);}}
 a.addEventListener('timeupdate',()=>{ultimoAudioOk=Date.now();});
 a.addEventListener('waiting',()=>{if(quiereEscuchar)statusEl.textContent='CARGANDO BUFFER...';});
-a.addEventListener('playing',()=>{playing=true;conectando=false;ultimoAudioOk=Date.now();cancelarReconexion();setPlayingUI();actualizarMediaSession();iniciarOndas();});
+a.addEventListener('playing',()=>{playing=true;conectando=false;ultimoAudioOk=Date.now();cancelarReconexion();setPlayingUI();iniciarOndas();});
 a.addEventListener('error',()=>{if(quiereEscuchar){playing=false;conectando=false;programarReconexion();}});
 a.addEventListener('stalled',()=>{if(quiereEscuchar)statusEl.textContent='SEÑAL LENTA... REINTENTANDO';});
 a.addEventListener('ended',()=>{if(quiereEscuchar){playing=false;conectando=false;programarReconexion();}});
@@ -267,27 +263,41 @@ let autoplayIntentado=false;
 async function intentarAutoplay(){
   if(autoplayIntentado)return;autoplayIntentado=true;
   try{
-    quiereEscuchar=true;recargarStream();a.volume=1;a.muted=false;
-    await a.play();
-    playing=true;autoplayYaPaso=true;setPlayingUI();iniciarOndas();
+    quiereEscuchar=true;conectando=true;recargarStream();a.volume=1;a.muted=false;
+    await playConLimite(12000);
+    playing=true;conectando=false;setPlayingUI();iniciarOndas();medirBitrateReal();
   }catch(e){
     quiereEscuchar=false;playing=false;conectando=false;
     statusEl.textContent='TOCA LA PANTALLA PARA ESCUCHAR 🔊';
-    const primerToque=async(ev)=>{
-      if(ev.target.closest('#playBtn,#chatPlayBtn'))return;
+    const primerToque=ev=>{
+      if(ev.target.closest('#playBtn'))return;
       document.removeEventListener('pointerdown',primerToque);
-      if(!playing)await reproducir(true);
+      if(!playing)reproducir();
     };
     document.addEventListener('pointerdown',primerToque);
   }
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',intentarAutoplay,{once:true});
 else intentarAutoplay();
-let songEl=document.getElementById('song'),songMini=document.getElementById('songMini');
-let artistLine=document.getElementById('artistLine'),listenersLine=document.getElementById('listenersLine'),listenersCard=document.getElementById('listenersCard');
-let pCover=document.getElementById('pCover'),heroCover=document.getElementById('heroCover');
-let historialEl=document.getElementById('historial'),historial=[],lastSong='',lastCover='';
+
+let songEl=$('song'),songMini=$('songMini'),marquee=$('marquee');
+let artistLine=$('artistLine'),listenersLine=$('listenersLine'),listenersCard=$('listenersCard');
+let pCover=$('pCover'),historialEl=$('historial');
+let historial=[],lastSong='',lastCover='';
+try{historial=JSON.parse(localStorage.getItem('historialRadio')||'[]');}catch(e){historial=[];}
 function horaAhora(){return new Date().toLocaleTimeString('es-EC',{hour:'2-digit',minute:'2-digit'});}
+function ajustarVaiven(){
+  songEl.classList.remove('moviendo');
+  requestAnimationFrame(()=>{
+    let sobra=songEl.scrollWidth-marquee.clientWidth;
+    if(sobra>4){
+      songEl.style.setProperty('--desplaza',(-sobra-6)+'px');
+      songEl.style.setProperty('--durVaiven',Math.max(5,sobra/28)+'s');
+      songEl.classList.add('moviendo');
+    }
+  });
+}
+window.addEventListener('resize',ajustarVaiven);
 function renderHistorial(){
   if(!historial.length){historialEl.innerHTML='<p style="color:#888;font-size:13px">En vivo...</p>';return;}
   historialEl.innerHTML=historial.map((h,i)=>i===0
@@ -299,7 +309,7 @@ function setSongCompleto(artista,titulo,coverUrl,oyentes){
   let urlFinal=lastCover||LOGO;
   if(coverUrl){
     urlFinal=coverUrl.startsWith('http')?coverUrl:'https://streampanel.online'+coverUrl;
-    if(urlFinal!==lastCover){lastCover=urlFinal;pCover.src=urlFinal;heroCover.src=urlFinal;}
+    if(urlFinal!==lastCover){lastCover=urlFinal;pCover.src=urlFinal;}
   }
   cancionActual={titulo:titulo,artista:artista||'DJ ALFA',cover:urlFinal};
   actualizarMediaSession();
@@ -307,50 +317,208 @@ function setSongCompleto(artista,titulo,coverUrl,oyentes){
   if(!texto||texto===lastSong)return;
   lastSong=texto;
   songEl.textContent='🎵 '+texto+' 🎵';
-  songEl.classList.toggle('corto',texto.length<28);
+  ajustarVaiven();
   songMini.textContent='🎵 '+texto;
-  document.title=texto+' - RADIO LA MIA STEREO ONLINE';
   artistLine.textContent=artista||titulo;
-  historial.unshift({titulo:texto,hora:horaAhora()});
-  historial=historial.slice(0,10);
+  if(!historial.length||historial[0].titulo!==texto){
+    historial.unshift({titulo:texto,hora:horaAhora()});
+    historial=historial.slice(0,10);
+    try{localStorage.setItem('historialRadio',JSON.stringify(historial));}catch(e){}
+  }
   renderHistorial();
 }
 async function actualizarCancion(){
+  if(document.hidden)return;
   try{
     let res=await fetch(METADATA_URL+'?_t='+Date.now());
     if(!res.ok)return;
     let data=await res.json();
     let titulo=data.title||data.titulo||'';
     if(!titulo)return;
-    setSongCompleto(data.artist||data.artista||'',titulo,data.cover||data.caratula||'',data.listeners??data.oyentes??null);
+    setSongCompleto(data.artist||data.artista||'',titulo,data.cover||data.cover_url||data.caratula||'',data.listeners??data.oyentes??null);
   }catch(e){}
 }
-actualizarCancion();setInterval(actualizarCancion,5000);renderHistorial();actualizarMediaSession();
+
+/* ===== BITRATE EXACTO DEL ICECAST MP3 ===== */
+let bitrateLine=$('bitrateLine'),midiendoBitrate=false;
+function pintarBitrate(kbps){
+  bitrateLine.textContent='EN VIVO • MP3 '+kbps+' KBPS';
+  try{sessionStorage.setItem('bitrateRadio2',JSON.stringify({kbps:kbps,cuando:Date.now()}));}catch(e){}
+}
+function buscarBitrateEnObjeto(obj){
+  if(!obj||typeof obj!=='object')return 0;
+  for(let clave in obj){
+    let valor=obj[clave];
+    if(/bitrate|kbps|quality|calidad/i.test(clave)){
+      let n=parseInt(String(valor).replace(/[^\d]/g,''));
+      if(n>1000)n=Math.round(n/1000);
+      if(n>=32&&n<=320)return n;
+    }
+    if(typeof valor==='string'&&valor.includes('bitrate=')){
+      let n=parseInt((valor.match(/bitrate=(\d+)/)||[])[1]);
+      if(n>=32&&n<=320)return n;
+    }
+    if(typeof valor==='object'){
+      let encontrado=buscarBitrateEnObjeto(valor);
+      if(encontrado)return encontrado;
+    }
+  }
+  return 0;
+}
+async function bitrateDelServidor(){
+  const rutas=[
+    PLAYER_URL,
+    METADATA_URL,
+    'https://streampanel.online/8790/status.xsl',
+    'https://api.codetabs.com/v1/proxy?quest='+encodeURIComponent(PLAYER_URL),
+    'https://api.allorigins.win/raw?url='+encodeURIComponent(PLAYER_URL),
+    'https://streampanel.online/8790/7.html'
+  ];
+  for(let url of rutas){
+    try{
+      let control=new AbortController();
+      let corte=setTimeout(()=>control.abort(),8000);
+      let r=await fetch(url,{signal:control.signal,cache:'no-store'});
+      clearTimeout(corte);
+      if(!r.ok)continue;
+      let texto=await r.text();
+      if(/Could not provide XSLT/i.test(texto))continue;
+      let kbps=0;
+      try{kbps=buscarBitrateEnObjeto(JSON.parse(texto));}catch(e){}
+      if(!kbps){
+        let m=texto.match(/bitrate[^0-9]{0,40}(\d{2,3})/i)
+             ||texto.match(/(\d{2,3})\s*kbps/i)
+             ||texto.match(/audio_bitrate[^0-9]{0,20}(\d+)/i);
+        if(m){kbps=parseInt(m[1]);if(kbps>1000)kbps=Math.round(kbps/1000);}
+      }
+      if(kbps>=32&&kbps<=320)return kbps;
+    }catch(e){}
+  }
+  return 0;
+}
+/* Lee el bitrate exacto de la cabecera de los frames MP3 */
+function bitrateDesdeFrames(datos){
+  const tablaV1=[0,32,40,48,56,64,80,96,112,128,160,192,224,256,320];
+  const tablaV2=[0,8,16,24,32,40,48,56,64,80,96,112,128,144,160];
+  const muestras={3:[44100,48000,32000],2:[22050,24000,16000],0:[11025,12000,8000]};
+  const conteo={};
+  for(let i=0;i<datos.length-4;i++){
+    if(datos[i]!==0xFF||(datos[i+1]&0xE0)!==0xE0)continue;
+    let version=(datos[i+1]>>3)&3;
+    let capa=(datos[i+1]>>1)&3;
+    if(version===1||capa!==1)continue;
+    let indiceBitrate=(datos[i+2]>>4)&15;
+    let indiceMuestra=(datos[i+2]>>2)&3;
+    let relleno=(datos[i+2]>>1)&1;
+    if(indiceBitrate===0||indiceBitrate===15||indiceMuestra===3)continue;
+    let kbps=(version===3?tablaV1:tablaV2)[indiceBitrate];
+    let hz=muestras[version][indiceMuestra];
+    let largoFrame=Math.floor((version===3?144:72)*kbps*1000/hz)+relleno;
+    if(largoFrame<24)continue;
+    let j=i+largoFrame;
+    if(j+1<datos.length&&datos[j]===0xFF&&(datos[j+1]&0xE0)===0xE0){
+      conteo[kbps]=(conteo[kbps]||0)+1;
+      i=j-1;
+    }
+  }
+  let mejor=0,veces=0;
+  for(let k in conteo)if(conteo[k]>veces){veces=conteo[k];mejor=+k;}
+  return veces>=3?mejor:0;
+}
+/* Junta un pedazo del stream y le lee las cabeceras MP3 */
+async function medirDesde(url){
+  let control=new AbortController();
+  let corte=setTimeout(()=>control.abort(),15000);
+  try{
+    let r=await fetch(url,{signal:control.signal,cache:'no-store'});
+    if(!r.ok||!r.body)throw 0;
+    let cabecera=r.headers.get('icy-br')||r.headers.get('ice-audio-info');
+    let deCabecera=cabecera&&parseInt((cabecera.match(/\d+/)||[])[0]);
+    if(deCabecera>=32&&deCabecera<=320)return deCabecera;
+    let lector=r.body.getReader(),pedazos=[],total=0;
+    while(total<131072){
+      let resultado=await lector.read();
+      if(resultado.done)break;
+      pedazos.push(resultado.value);
+      total+=resultado.value.byteLength;
+    }
+    let datos=new Uint8Array(total),pos=0;
+    pedazos.forEach(p=>{datos.set(p,pos);pos+=p.byteLength;});
+    let kbps=bitrateDesdeFrames(datos);
+    if(kbps)return kbps;
+    throw 0;
+  }finally{
+    clearTimeout(corte);
+    try{control.abort();}catch(e){}
+  }
+}
+async function medirBitrateReal(){
+  if(midiendoBitrate||document.hidden)return;
+  try{
+    let guardado=JSON.parse(sessionStorage.getItem('bitrateRadio2')||'null');
+    if(guardado&&Date.now()-guardado.cuando<10*60*1000){pintarBitrate(guardado.kbps);return;}
+  }catch(e){}
+  midiendoBitrate=true;
+  bitrateLine.textContent='EN VIVO • MP3 • MIDIENDO...';
+
+  let kbps=await bitrateDelServidor();
+  if(kbps){pintarBitrate(kbps);midiendoBitrate=false;return;}
+
+  const intentos=[
+    STREAM_BASE,
+    'https://corsproxy.io/?url='+encodeURIComponent(STREAM_BASE),
+    'https://api.cors.lol/?url='+encodeURIComponent(STREAM_BASE),
+    'https://api.codetabs.com/v1/proxy?quest='+encodeURIComponent(STREAM_BASE),
+    'https://api.allorigins.win/raw?url='+encodeURIComponent(STREAM_BASE),
+    'https://cors.eu.org/'+STREAM_BASE
+  ];
+  for(let url of intentos){
+    try{
+      kbps=await medirDesde(url);
+      if(kbps>=32&&kbps<=320){pintarBitrate(kbps);midiendoBitrate=false;return;}
+    }catch(e){}
+  }
+  bitrateLine.textContent='EN VIVO • MP3';
+  midiendoBitrate=false;
+}
+setTimeout(medirBitrateReal,2500);
+setInterval(medirBitrateReal,10*60*1000);
+
+actualizarCancion();setInterval(actualizarCancion,5000);renderHistorial();actualizarMediaSession();ajustarVaiven();
+
 const firebaseConfig={apiKey:"AIzaSyB_2P4_qUfv9QBYPo3BReHn4v6UG0A0nqc",authDomain:"chatradiolamiabds.firebaseapp.com",databaseURL:"https://chatradiolamiabds-default-rtdb.firebaseio.com",projectId:"chatradiolamiabds",storageBucket:"chatradiolamiabds.firebasestorage.app",messagingSenderId:"749723654237",appId:"1:749723654237:web:1d2fa43bd2177f294795b4"};
-try{if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);}catch(e){console.log(e);}
+try{if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);}catch(e){}
 const db=firebase.database(),pedidosRef=db.ref('pedidos');
 function renderPedidos(lista){
-  let box=document.getElementById('listaPedidos');
+  let box=$('listaPedidos');
   if(!lista.length){box.innerHTML='<p style="color:#888;font-size:13px">Aún no hay pedidos. ¡Sé el primero! 👇</p>';return;}
   box.innerHTML=lista.slice(0,15).map(p=>`<div class="dedica-item"><b>🎵 ${esc(p.cancion)}</b><small> • de ${esc(p.nombre)} • ${esc(p.hora)}</small><p>${esc(p.mensaje||'Sin mensaje')}</p></div>`).join('');
 }
 pedidosRef.orderByChild('timestamp').limitToLast(20).on('value',snap=>{
   let datos=snap.val();
   renderPedidos(datos?Object.values(datos).sort((x,y)=>(y.timestamp||0)-(x.timestamp||0)):[]);
-},error=>{
-  document.getElementById('listaPedidos').innerHTML='<p style="color:#ff5555;font-size:13px">Error al cargar pedidos</p>';
+},()=>{
+  $('listaPedidos').innerHTML='<p style="color:#ff5555;font-size:13px">Error al cargar pedidos</p>';
 });
 let enviando=false;
 function enviarPedido(){
   if(enviando)return;
-  let nombre=document.getElementById('fNombre').value.trim().slice(0,30)||'Anónimo';
-  let cancion=document.getElementById('fCancion').value.trim().slice(0,60);
-  let mensaje=document.getElementById('fMensaje').value.trim().slice(0,200);
+  let nombre=$('fNombre').value.trim().slice(0,30)||'Anónimo';
+  let cancion=$('fCancion').value.trim().slice(0,60);
+  let mensaje=$('fMensaje').value.trim().slice(0,200);
   if(!cancion){alert('Escribe qué canción quieres 🙏');return;}
+  if(/https?:\/\/|www\.|\.com|\.net|wa\.me/i.test(nombre+cancion+mensaje)){alert('No se permiten enlaces en los pedidos 🚫');return;}
+  let ultimo=+localStorage.getItem('ultimoPedido')||0;
+  let espera=60-Math.floor((Date.now()-ultimo)/1000);
+  if(espera>0){alert('Espera '+espera+' segundos para publicar otro pedido ⏳');return;}
   enviando=true;
-  let b=document.getElementById('btnEnviar');b.disabled=true;b.textContent='ENVIANDO...';
-  pedidosRef.push({nombre,cancion,mensaje,hora:horaAhora(),timestamp:Date.now()})
-    .then(()=>{document.getElementById('fCancion').value='';document.getElementById('fMensaje').value='';alert('¡Pedido publicado para todos! ✅');})
+  let b=$('btnEnviar');b.disabled=true;b.textContent='ENVIANDO...';
+  pedidosRef.push({nombre:nombre,cancion:cancion,mensaje:mensaje,hora:horaAhora(),timestamp:Date.now()})
+    .then(()=>{
+      localStorage.setItem('ultimoPedido',Date.now());
+      $('fCancion').value='';$('fMensaje').value='';
+      alert('¡Pedido publicado para todos! ✅');
+    })
     .catch(e=>alert('Error al enviar: '+e.message))
     .finally(()=>{enviando=false;b.disabled=false;b.textContent='📩 PUBLICAR PEDIDO PARA TODOS';});
 }
