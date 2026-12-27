@@ -173,7 +173,7 @@ const METADATA_URL="https://streampanel.online/api/metadata/la-mia-stereo-online
 const LOGO="https://radiolamiastereo.github.io/logo.png";
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let a=document.getElementById('audio'),btn=document.getElementById('playBtn'),statusEl=document.getElementById('status'),fill=document.getElementById('fill'),vol=document.getElementById('volBtn');
-let playing=false,conectando=false,quiereEscuchar=false,reintentoTimer=null,ultimoAudioOk=Date.now();
+let playing=false,conectando=false,quiereEscuchar=false,reintentoTimer=null,ultimoAudioOk=Date.now(),autoplayYaPaso=false;
 let cancionActual={titulo:'RADIO LA MIA STEREO ONLINE',artista:'DJ ALFA • GUAYAQUIL',cover:LOGO};
 let chatPanel=document.getElementById('chatPanel'),chatFrame=document.getElementById('chatFrame'),chatBtn=document.getElementById('chatBtn'),chatClose=document.getElementById('chatClose'),chatPlayBtn=document.getElementById('chatPlayBtn'),chatBtn2=document.getElementById('chatBtn2');
 let chatCargado=false;
@@ -181,46 +181,32 @@ function abrirChat(){chatPanel.classList.add('open');document.body.style.overflo
 function cerrarChat(){chatPanel.classList.remove('open');document.body.style.overflow='';chatBtn.textContent='👥';}
 chatBtn.onclick=()=>chatPanel.classList.contains('open')?cerrarChat():abrirChat();
 chatBtn2.onclick=abrirChat;chatClose.onclick=cerrarChat;
-
-/* PWA: instalar como app */
 let promptInstalar=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();promptInstalar=e;document.getElementById('btnInstalar').style.display='block';});
-document.getElementById('btnInstalar').onclick=async()=>{
-  if(!promptInstalar)return;
-  promptInstalar.prompt();
-  await promptInstalar.userChoice;
-  promptInstalar=null;
-  document.getElementById('btnInstalar').style.display='none';
-};
+document.getElementById('btnInstalar').onclick=async()=>{if(!promptInstalar)return;promptInstalar.prompt();await promptInstalar.userChoice;promptInstalar=null;document.getElementById('btnInstalar').style.display='none';};
 window.addEventListener('appinstalled',()=>{document.getElementById('btnInstalar').style.display='none';});
-if('serviceWorker' in navigator){
-  window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
-}
-
-/* Pantalla bloqueada */
+if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}
 function actualizarMediaSession(){
   if(!('mediaSession' in navigator))return;
   try{
+    const cover=cancionActual.cover||LOGO;
+    const tipo=cover.toLowerCase().includes('.png')?'image/png':cover.toLowerCase().includes('.webp')?'image/webp':'image/jpeg';
     navigator.mediaSession.metadata=new MediaMetadata({
       title:cancionActual.titulo||'RADIO LA MIA STEREO ONLINE',
       artist:cancionActual.artista||'DJ ALFA',
       album:'RADIO LA MIA STEREO ONLINE',
-      artwork:[
-        {src:cancionActual.cover||LOGO,sizes:'512x512',type:'image/png'},
-        {src:LOGO,sizes:'512x512',type:'image/png'}
-      ]
+      artwork:[{src:cover,type:tipo},{src:LOGO,sizes:'512x512',type:'image/png'}]
     });
     navigator.mediaSession.playbackState=playing?'playing':'paused';
-  }catch(e){}
+  }catch(e){console.log('MediaSession:',e);}
 }
 if('mediaSession' in navigator){
-  navigator.mediaSession.setActionHandler('play',()=>{quiereEscuchar=true;reproducir(true);});
+  navigator.mediaSession.setActionHandler('play',()=>{reproducir(true);});
   navigator.mediaSession.setActionHandler('pause',()=>pausar());
   navigator.mediaSession.setActionHandler('stop',()=>pausar());
   try{navigator.mediaSession.setActionHandler('previoustrack',null);}catch(e){}
   try{navigator.mediaSession.setActionHandler('nexttrack',null);}catch(e){}
 }
-
 let canvas=document.getElementById('waveCanvas'),ctx=canvas.getContext('2d');
 let canvasMini=document.getElementById('waveMini'),ctxMini=canvasMini.getContext('2d');
 let rafId=null,t=0,amp1=3,amp2=3,amp3=3;
@@ -235,60 +221,49 @@ document.addEventListener('visibilitychange',()=>{document.hidden?cancelAnimatio
 function setPlayingUI(){btn.textContent='⏸️';chatPlayBtn.textContent='⏸️';statusEl.textContent='● EN VIVO - SONANDO';fill.style.width='100%';actualizarMediaSession();}
 function resetPlayUI(m){playing=false;conectando=false;btn.textContent='▶️';chatPlayBtn.textContent='▶️';statusEl.textContent=m;fill.style.width='0%';pararOndas();actualizarMediaSession();}
 function recargarStream(){a.src=STREAM_BASE+"?nocache="+Date.now();a.load();}
-
-/* Reconexión automática */
 function programarReconexion(){
   if(!quiereEscuchar||reintentoTimer)return;
-  statusEl.textContent='SEÑAL PERDIDA - RECONECTANDO...';
-  fill.style.width='40%';
-  reintentoTimer=setTimeout(()=>{
-    reintentoTimer=null;
-    if(quiereEscuchar&&!playing)reproducir(true);
-  },3000);
+  statusEl.textContent='SEÑAL PERDIDA - RECONECTANDO...';fill.style.width='40%';
+  reintentoTimer=setTimeout(()=>{reintentoTimer=null;if(quiereEscuchar&&!playing)reproducir(true);},3000);
 }
 function cancelarReconexion(){clearTimeout(reintentoTimer);reintentoTimer=null;}
 window.addEventListener('online',()=>{if(quiereEscuchar&&!playing)reproducir(true);});
 window.addEventListener('offline',()=>{if(quiereEscuchar)statusEl.textContent='SIN INTERNET - ESPERANDO...';});
-setInterval(()=>{
-  if(quiereEscuchar&&playing&&Date.now()-ultimoAudioOk>15000){
-    playing=false;programarReconexion();
-  }
-},5000);
-
+setInterval(()=>{if(quiereEscuchar&&playing&&Date.now()-ultimoAudioOk>15000){playing=false;programarReconexion();}},5000);
 async function reproducir(forzarRecarga){
-  if(conectando)return;conectando=true;quiereEscuchar=true;
+  if(conectando)return;
+  conectando=true;quiereEscuchar=true;autoplayYaPaso=true;cancelarReconexion();
   statusEl.textContent='CONECTANDO...';fill.style.width='25%';
   try{
-    if(forzarRecarga||!a.src||a.error||a.readyState===0)recargarStream();
+    recargarStream();
     a.volume=1;a.muted=false;vol.textContent='🔊';
     await a.play();
-    playing=true;conectando=false;ultimoAudioOk=Date.now();cancelarReconexion();setPlayingUI();iniciarOndas();
+    playing=true;conectando=false;ultimoAudioOk=Date.now();
+    setPlayingUI();actualizarMediaSession();iniciarOndas();
   }catch(e){
-    conectando=false;playing=false;
-    if(quiereEscuchar&&navigator.onLine!==false&&document.visibilityState==='visible'&&autoplayYaPaso){
-      programarReconexion();
-    }else{
-      resetPlayUI('TOCA DE NUEVO PARA SONAR');quiereEscuchar=false;
-    }
+    playing=false;conectando=false;
+    if(quiereEscuchar){programarReconexion();}else{resetPlayUI('PAUSADO');}
   }
 }
 function pausar(){
-  quiereEscuchar=false;cancelarReconexion();
-  a.pause();a.removeAttribute('src');a.load();
+  quiereEscuchar=false;cancelarReconexion();conectando=false;playing=false;
+  a.pause();
   resetPlayUI('PAUSADO');
 }
-async function togglePlay(){if(!playing){autoplayYaPaso=true;await reproducir(true);}else{pausar();}}
+async function togglePlay(){
+  if(playing||(conectando&&quiereEscuchar)){pausar();}
+  else{await reproducir(true);}
+}
 btn.onclick=togglePlay;chatPlayBtn.onclick=togglePlay;
 vol.onclick=()=>{a.muted=!a.muted;vol.textContent=a.muted?'🔇':'🔊';};
 function compartir(){if(navigator.share){navigator.share({title:'RADIO LA MIA STEREO ONLINE',text:'Escucha RADIO LA MIA STEREO ONLINE en vivo',url:location.href}).catch(()=>{});}else{prompt('Copia el link:',location.href);}}
 a.addEventListener('timeupdate',()=>{ultimoAudioOk=Date.now();});
 a.addEventListener('waiting',()=>{if(quiereEscuchar)statusEl.textContent='CARGANDO BUFFER...';});
-a.addEventListener('playing',()=>{playing=true;conectando=false;ultimoAudioOk=Date.now();cancelarReconexion();setPlayingUI();iniciarOndas();});
-a.addEventListener('error',()=>{if(quiereEscuchar){playing=false;programarReconexion();}});
+a.addEventListener('playing',()=>{playing=true;conectando=false;ultimoAudioOk=Date.now();cancelarReconexion();setPlayingUI();actualizarMediaSession();iniciarOndas();});
+a.addEventListener('error',()=>{if(quiereEscuchar){playing=false;conectando=false;programarReconexion();}});
 a.addEventListener('stalled',()=>{if(quiereEscuchar)statusEl.textContent='SEÑAL LENTA... REINTENTANDO';});
-a.addEventListener('ended',()=>{if(quiereEscuchar){playing=false;programarReconexion();}});
-
-let autoplayIntentado=false,autoplayYaPaso=false;
+a.addEventListener('ended',()=>{if(quiereEscuchar){playing=false;conectando=false;programarReconexion();}});
+let autoplayIntentado=false;
 async function intentarAutoplay(){
   if(autoplayIntentado)return;autoplayIntentado=true;
   try{
@@ -296,12 +271,11 @@ async function intentarAutoplay(){
     await a.play();
     playing=true;autoplayYaPaso=true;setPlayingUI();iniciarOndas();
   }catch(e){
-    quiereEscuchar=false;playing=false;
+    quiereEscuchar=false;playing=false;conectando=false;
     statusEl.textContent='TOCA LA PANTALLA PARA ESCUCHAR 🔊';
     const primerToque=async(ev)=>{
       if(ev.target.closest('#playBtn,#chatPlayBtn'))return;
       document.removeEventListener('pointerdown',primerToque);
-      autoplayYaPaso=true;
       if(!playing)await reproducir(true);
     };
     document.addEventListener('pointerdown',primerToque);
@@ -309,7 +283,6 @@ async function intentarAutoplay(){
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',intentarAutoplay,{once:true});
 else intentarAutoplay();
-
 let songEl=document.getElementById('song'),songMini=document.getElementById('songMini');
 let artistLine=document.getElementById('artistLine'),listenersLine=document.getElementById('listenersLine'),listenersCard=document.getElementById('listenersCard');
 let pCover=document.getElementById('pCover'),heroCover=document.getElementById('heroCover');
@@ -353,9 +326,7 @@ async function actualizarCancion(){
   }catch(e){}
 }
 actualizarCancion();setInterval(actualizarCancion,5000);renderHistorial();actualizarMediaSession();
-
 const firebaseConfig={apiKey:"AIzaSyB_2P4_qUfv9QBYPo3BReHn4v6UG0A0nqc",authDomain:"chatradiolamiabds.firebaseapp.com",databaseURL:"https://chatradiolamiabds-default-rtdb.firebaseio.com",projectId:"chatradiolamiabds",storageBucket:"chatradiolamiabds.firebasestorage.app",messagingSenderId:"749723654237",appId:"1:749723654237:web:1d2fa43bd2177f294795b4"};
-let debugEl=document.getElementById('debugFirebase');
 try{if(!firebase.apps.length)firebase.initializeApp(firebaseConfig);}catch(e){console.log(e);}
 const db=firebase.database(),pedidosRef=db.ref('pedidos');
 function renderPedidos(lista){
